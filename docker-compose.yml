@@ -1,0 +1,20 @@
+services:
+  orbitclass:
+    build: .
+    container_name: orbitclass
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=file:/data/orbitclass.db
+      - ORBITCLASS_DATA_DIR=/data
+      - ORBITCLASS_TIMEZONE=America/New_York
+      # Optional: set your own 32+ byte secret; auto-generated in /data/.orbitclass-secret if omitted
+      # - SESSION_SECRET=
+      # Set to "true" when running behind an HTTPS reverse proxy
+      - SESSION_COOKIE_SECURE=false
+    volumes:
+      - orbitclass_data:/data
+    restart: unless-stopped
+
+volumes:
+  orbitclass_data:

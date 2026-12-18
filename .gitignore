@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+build/
+data/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+.orbitclass-secret
+tsconfig.tsbuildinfo
+src/generated/
+.DS_Store
+Thumbs.db

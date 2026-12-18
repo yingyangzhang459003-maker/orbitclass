@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --oc-bg: #f0efea;
+  --oc-surface: #ffffff;
+  --oc-surface-warm: #fbf9f4;
+  --oc-ink: #1e2a24;
+  --oc-ink-muted: #5a6961;
+  --oc-board: #22392f;
+  --oc-board-deep: #1a2d25;
+  --oc-gold: #f3cd5b;
+  --oc-jade: #3c896d;
+  --oc-coral: #d95d4c;
+  --oc-border: #e3dfd4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--oc-bg);
+  color: var(--oc-ink);
+  font-family:
+    "Inter",
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+.oc-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth fade and modal transitions */
+@keyframes ocFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.oc-fade-in {
+  animation: ocFadeIn 0.22s ease-out both;
+}
+
+/* Subtle warning pulse on classroom display */
+@keyframes ocWarnPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 93, 76, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(217, 93, 76, 0);
+  }
+}
+
+.oc-warn-pulse {
+  animation: ocWarnPulse 0.9s ease-in-out 3;
+}

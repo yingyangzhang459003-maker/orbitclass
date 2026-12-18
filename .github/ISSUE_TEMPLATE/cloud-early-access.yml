@@ -1,0 +1,49 @@
+name: Cloud Edition Early Access / Self-Host Kit Inquiry
+description: Request Early Access for OrbitClass Cloud ($29/mo or $249/school year) or the Self-Host Kit ($39).
+title: "[Cloud Early Access] "
+labels: ["cloud-early-access"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest in **OrbitClass Cloud** (managed hosting, 340+ illustrated assets, full reward store, 10 auto-switching international holidays, parent reports, and DPA compliance).
+        Please do **not** include any real student names or sensitive personal data in this public issue.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your Role
+      options:
+        - Tutoring Center / After-School Owner
+        - Lead Teacher / Director
+        - Independent Tutor / Learning Pod
+        - School / District Administrator
+    validations:
+      required: true
+  - type: dropdown
+    id: plan
+    attributes:
+      label: Plan of Interest
+      options:
+        - Cloud Center ($29/month, up to 40 students)
+        - Cloud Center Academic Year ($249/school year, Founding Center rate)
+        - Multi-Campus / Custom Quote
+        - Self-Host Deployment Kit ($39 one-time digital guide & scripts)
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Country / Timezone
+      placeholder: "e.g. United States (America/New_York)"
+    validations:
+      required: true
+  - type: input
+    id: students
+    attributes:
+      label: Approximate Active Students & Classrooms
+      placeholder: "e.g. 25 students across 2 rooms"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Top workflow pain points you want OrbitClass to solve
+      placeholder: "e.g. live 2-hour study hall pacing, parent updates, holiday classroom atmosphere..."

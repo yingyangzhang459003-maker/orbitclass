@@ -1,0 +1,251 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Institution {
+  id                 String   @id @default(cuid())
+  name               String
+  timezone           String   @default("America/New_York")
+  maskNamesOnDisplay Boolean  @default(true)
+  holidayMode        String   @default("auto")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  users       User[]
+  classrooms  Classroom[]
+  students    Student[]
+  enrollments Enrollment[]
+}
+
+model User {
+  id                 String   @id @default(cuid())
+  institutionId      String
+  email              String   @unique
+  name               String
+  role               String   @default("teacher") // "admin" | "teacher"
+  passwordHash       String
+  mustChangePassword Boolean  @default(false)
+  sessionVersion     Int      @default(0)
+  active             Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  institution Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+
+  @@index([institutionId, active])
+}
+
+model Classroom {
+  id            String   @id @default(cuid())
+  institutionId String
+  name          String
+  room          String   @default("Room 101")
+  timeRange     String   @default("15:30 - 18:00")
+  gradeBand     String   @default("Grades 3-8")
+  sortOrder     Int      @default(0)
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  institution Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  enrollments Enrollment[]
+
+  @@index([institutionId, active, sortOrder])
+}
+
+model Student {
+  id                String   @id @default(cuid())
+  institutionId     String
+  firstName         String
+  lastName          String   @default("")
+  grade             String   @default("Grade 5")
+  notes             String   @default("")
+  pointsBalance     Int      @default(0)
+  totalPointsEarned Int      @default(0)
+  active            Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  institution Institution        @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  enrollments Enrollment[]
+  avatar      StudentAvatar?
+  unlocks     AvatarItemUnlock[]
+  ledger      PointLedger[]
+  sessions    SessionLog[]
+  quizScores  QuizScore[]
+
+  @@index([institutionId, active])
+}
+
+model Enrollment {
+  id            String   @id @default(cuid())
+  institutionId String
+  classroomId   String
+  studentId     String
+  seatLabel     String   @default("") // "A1".."D5"
+  createdAt     DateTime @default(now())
+
+  institution Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  classroom   Classroom   @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  student     Student     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([classroomId, studentId])
+  @@index([institutionId, classroomId])
+  @@index([institutionId, studentId])
+}
+
+model StudentAvatar {
+  id                String   @id @default(cuid())
+  institutionId     String
+  studentId         String   @unique
+  species           String   @default("cat") // "cat" | "pony" | "monkey"
+  deskLevel         Int      @default(1) // 1 | 2 in Community Edition
+  equippedItemsJson String   @default("[]")
+  hideOnDisplay     Boolean  @default(false)
+  updatedAt         DateTime @updatedAt
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([institutionId])
+}
+
+model AvatarItemUnlock {
+  id            String   @id @default(cuid())
+  institutionId String
+  studentId     String
+  itemType      String // "species" | "accessory" | "desk"
+  itemKey       String
+  costPoints    Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, itemType, itemKey])
+  @@index([institutionId, studentId])
+}
+
+model PointLedger {
+  id            String   @id @default(cuid())
+  institutionId String
+  studentId     String
+  delta         Int
+  reason        String
+  category      String   @default("reward") // "reward" | "spend" | "bonus" | "adjustment"
+  actorUserId   String?
+  createdAt     DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([institutionId, studentId, createdAt])
+  @@index([institutionId, createdAt])
+}
+
+model ScheduleSlot {
+  id            String   @id @default(cuid())
+  institutionId String
+  classroomId   String
+  dayOfWeek     Int // 1=Mon .. 7=Sun
+  startTime     String
+  endTime       String
+  title         String
+  subject       String   @default("Study Hall")
+  notes         String   @default("")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([institutionId, classroomId, dayOfWeek])
+}
+
+model SessionLog {
+  id             String    @id @default(cuid())
+  institutionId  String
+  classroomId    String
+  serviceDate    String // YYYY-MM-DD in institution timezone
+  studentId      String
+  attendance     String    @default("pending") // "pending" | "arrived" | "departed" | "absent"
+  dictationDone  Boolean   @default(false)
+  recitationDone Boolean   @default(false)
+  homeworkDone   Boolean   @default(false)
+  practiceDone   Boolean   @default(false)
+  awayMode       String    @default("none") // "none" | "recite" | "ask_teacher"
+  awaySinceAt    DateTime?
+  warningCount   Int       @default(0)
+  updatedAt      DateTime  @updatedAt
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([classroomId, serviceDate, studentId])
+  @@index([institutionId, classroomId, serviceDate])
+  @@index([institutionId, studentId])
+}
+
+model ClassroomState {
+  id                  String    @id @default(cuid())
+  institutionId       String
+  classroomId         String
+  serviceDate         String
+  mode                String    @default("self_study") // "self_study" | "focus" | "dictation" | "break"
+  timerStatus         String    @default("idle") // "idle" | "running" | "paused"
+  timerDurationSec    Int       @default(1500)
+  timerRemainingSec   Int       @default(1500)
+  timerStartedAt      DateTime?
+  blackboardHeadline  String    @default("After-School Study Session")
+  blackboardItemsJson String    @default("[]")
+  memoContent         String    @default("Vocabulary Quiz: Unit 4\nReading Check: Chapter 3")
+  memoOpen            Boolean   @default(false)
+  leaderboardOpen     Boolean   @default(true)
+  updatedAt           DateTime  @updatedAt
+
+  @@unique([classroomId, serviceDate])
+  @@index([institutionId, serviceDate])
+}
+
+model Quiz {
+  id            String   @id @default(cuid())
+  institutionId String
+  classroomId   String
+  title         String
+  subject       String   @default("Math")
+  quizDate      String
+  maxScore      Int      @default(100)
+  createdAt     DateTime @default(now())
+
+  scores QuizScore[]
+
+  @@index([institutionId, classroomId, quizDate])
+}
+
+model QuizScore {
+  id            String   @id @default(cuid())
+  institutionId String
+  quizId        String
+  studentId     String
+  score         Float?
+  note          String   @default("")
+  updatedAt     DateTime @updatedAt
+
+  quiz    Quiz    @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([quizId, studentId])
+  @@index([institutionId, quizId])
+}
+
+model AuditLog {
+  id            String   @id @default(cuid())
+  institutionId String
+  actorUserId   String?
+  action        String
+  entityType    String
+  entityId      String
+  summary       String   @default("")
+  createdAt     DateTime @default(now())
+
+  @@index([institutionId, createdAt])
+  @@index([institutionId, entityType, entityId])
+}

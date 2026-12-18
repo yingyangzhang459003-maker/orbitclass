@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrbitClass — Open-Source After-School Classroom OS</title>
+  <meta
+    name="description"
+    content="Self-hosted live classroom display, 4-light homework verification, focus timers, point rewards, and holiday skins for tutoring centers and after-school study halls."
+  />
+  <style>
+    :root {
+      --bg: #f4f2eb;
+      --surface: #ffffff;
+      --warm: #faf8f2;
+      --ink: #1d2a24;
+      --muted: #5a6a62;
+      --board: #22392f;
+      --board-deep: #182b23;
+      --gold: #f3cd5b;
+      --jade: #2e9e6a;
+      --coral: #cf534d;
+      --border: #e2ddd0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 17px; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--board); color: var(--gold);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: 0.16s ease;
+    }
+    .btn-primary { background: var(--board); color: #fff; }
+    .btn-primary:hover { background: var(--board-deep); transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: var(--board-deep); }
+    .btn-gold:hover { background: #f7d97a; transform: translateY(-1px); }
+    .btn-outline { background: #fff; color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { background: var(--warm); }
+
+    .hero { padding: 56px 0 42px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: #e8f5ee; color: #1b6543; font-size: 12px; font-weight: 700;
+      border: 1px solid #c2e5d2;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.025em;
+      margin: 18px auto 14px; max-width: 820px; font-weight: 900;
+    }
+    .hero p {
+      font-size: 17px; color: var(--muted); max-width: 680px; margin: 0 auto 26px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 34px; }
+
+    .stage-frame {
+      background: var(--board); border-radius: 22px; padding: 12px;
+      box-shadow: 0 24px 60px rgba(24, 43, 35, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .stage-frame img { width: 100%; display: block; border-radius: 14px; }
+    .stage-caption {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      padding: 10px 8px 2px; color: #c7d9ce; font-size: 12px;
+    }
+
+    section { padding: 54px 0; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 30px; }
+    .section-head h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* Interactive Edition Explorer */
+    .explorer {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 9px 14px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--warm); color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--board); color: #fff; border-color: var(--board); }
+    .tab-btn.cloud.active { background: #9b2622; color: #ffe7a8; border-color: #9b2622; }
+    .explorer-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 22px; align-items: center; }
+    .explorer-media {
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #ece9e0;
+    }
+    .explorer-media img { width: 100%; display: block; }
+    .explorer-copy h3 { margin: 0 0 8px; font-size: 21px; }
+    .explorer-copy p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+    .explorer-copy ul { margin: 0 0 18px; padding-left: 18px; font-size: 13.5px; }
+    .explorer-copy li { margin-bottom: 6px; }
+    .badge-ed {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .badge-free { background: #e8f5ee; color: #1b6543; }
+    .badge-cloud { background: #fff3d4; color: #855200; }
+
+    /* Comparison Table */
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid #efece2; }
+    th { background: var(--warm); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price-card.featured {
+      background: var(--board); color: #f4f6f0; border-color: var(--board);
+      box-shadow: 0 20px 44px rgba(34, 57, 47, 0.22);
+    }
+    .price-card h3 { margin: 0 0 6px; font-size: 19px; }
+    .price-num { font-size: 36px; font-weight: 900; margin: 12px 0 4px; letter-spacing: -0.02em; }
+    .price-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .price-card.featured .price-sub { color: #c4d6cb; }
+    .price-list { list-style: none; padding: 0; margin: 0 0 22px; font-size: 13.5px; }
+    .price-list li { padding: 5px 0; }
+
+    /* Code box */
+    .code-box {
+      background: #172720; color: #eaf4ee; border-radius: 16px; padding: 18px 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      max-width: 720px; margin: 0 auto;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.12); color: var(--gold); border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); background: #fff; padding: 28px 0; font-size: 13px; color: var(--muted);
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 860px) {
+      .explorer-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">OC</span>
+        <span>OrbitClass</span>
+      </a>
+      <div class="nav-links">
+        <a href="#explorer">Interactive Preview</a>
+        <a href="#compare">Community vs Cloud</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#selfhost">Self-Host</a>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <a class="btn btn-outline" style="padding:8px 14px;font-size:13px;" href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer">GitHub Repo</a>
+        <a class="btn btn-primary" style="padding:8px 14px;font-size:13px;" href="https://github.com/yingyangzhang459003-maker/orbitclass/issues/new?template=cloud-early-access.yml" target="_blank" rel="noreferrer">Cloud Early Access</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="pill">🎄 Open-Source AGPL-3.0 · Self-Host Free Forever · 6-Slot Holiday Engine</span>
+        <h1>The Live Classroom OS for After-School Study Halls</h1>
+        <p>
+          Put a calm, animated 16:9 study display on your classroom TV: fixed 5×4 seating, 4-light
+          homework tracking, focus timers, point wallets, privacy masking, and seasonal holiday
+          themes.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer">
+            Self-Host Free on GitHub
+          </a>
+          <a class="btn btn-gold" href="https://github.com/yingyangzhang459003-maker/orbitclass/issues/new?template=cloud-early-access.yml" target="_blank" rel="noreferrer">
+            Join OrbitClass Cloud ($29/mo)
+          </a>
+          <a class="btn btn-outline" href="https://github.com/yingyangzhang459003-maker/orbitclass/discussions" target="_blank" rel="noreferrer">
+            Ask in GitHub Discussions
+          </a>
+        </div>
+
+        <div class="stage-frame">
+          <img
+            src="./media/orbitclass-christmas-demo.gif"
+            alt="OrbitClass live classroom display with Christmas tree, twinkling lights, snowfall, focus countdown, and 4-light student desks"
+          />
+          <div class="stage-caption">
+            <span>Recorded directly from OrbitClass Community Edition (PixiJS 8 WebGL, 30 fps)</span>
+            <span>Christmas sample holiday skin included out of the box · 9 more packs in Cloud</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="explorer">
+      <div class="container">
+        <div class="section-head">
+          <h2>Explore Community Edition vs OrbitClass Cloud</h2>
+          <p>Click through real screens from the self-hosted engine and preview the Cloud seasonal art studio.</p>
+        </div>
+
+        <div class="explorer">
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="christmas">🎄 Christmas Display (Free Sample)</button>
+            <button class="tab-btn" data-tab="daily">☀️ Daily Classroom</button>
+            <button class="tab-btn" data-tab="console">📋 Teacher Console</button>
+            <button class="tab-btn" data-tab="privacy">🔒 Privacy &amp; CSV</button>
+            <button class="tab-btn cloud" data-tab="cloud">✨ Cloud Edition (10 Holidays + Parents)</button>
+          </div>
+
+          <div class="explorer-grid">
+            <div class="explorer-media">
+              <img id="exp-img" src="./media/screen-christmas.png" alt="OrbitClass screen preview" />
+            </div>
+            <div class="explorer-copy">
+              <span id="exp-badge" class="badge-ed badge-free">COMMUNITY EDITION · FREE &amp; OPEN SOURCE</span>
+              <h3 id="exp-title">6-Slot Christmas Classroom Skin</h3>
+              <p id="exp-desc">
+                Community Edition ships the full holiday rendering engine with Christmas as a complete,
+                ready-to-project sample theme.
+              </p>
+              <ul id="exp-list">
+                <li>Water cooler swaps to a twinkling Christmas tree with gift boxes &amp; snow</li>
+                <li>Top garlands, chalk snowman, podium hot cocoa, and teacher Santa hat</li>
+                <li>Checked-in students subtly shiver with warm cocoa mugs and cold breath</li>
+                <li>One-click switch between Christmas Demo, Auto Calendar, and Daily Mode</li>
+              </ul>
+              <a id="exp-cta" class="btn btn-primary" href="#selfhost">Run Locally in 2 Minutes</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-head">
+          <h2>Clear Open-Core Boundary</h2>
+          <p>Free inside the classroom forever. Paid cloud for zero-ops hosting, parent portals, and 340+ seasonal artworks.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature Area</th>
+                <th>Community Edition ($0)</th>
+                <th>OrbitClass Cloud ($29/mo)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Live Classroom Engine</strong></td>
+                <td>Full 5×4 PixiJS stage, 4 lights, timers, blackboard, dictation board, 3s alert chime</td>
+                <td>Same open engine + zero-downtime cloud updates</td>
+              </tr>
+              <tr>
+                <td><strong>Companion Art &amp; Desks</strong></td>
+                <td>3 animated companions (Cat, Pony, Monkey) · 5 accessories · Desks Lv1–2</td>
+                <td>10+ companions incl. seasonal mythics · 20+ items · Desks Lv1–5 · Owl Wardrobe</td>
+              </tr>
+              <tr>
+                <td><strong>Holiday Classroom Skins</strong></td>
+                <td>Engine + 1 sample theme (Christmas)</td>
+                <td>All 10 auto-switching international &amp; school holiday packs</td>
+              </tr>
+              <tr>
+                <td><strong>Parent Reports &amp; Portals</strong></td>
+                <td>Not included (self-hosted inside classroom)</td>
+                <td>Parent daily homework cards, quiz growth charts &amp; AI weekly summaries</td>
+              </tr>
+              <tr>
+                <td><strong>Operations &amp; Privacy</strong></td>
+                <td>Display masking, CSV export, hard delete, Docker self-host</td>
+                <td>Multi-campus analytics, encrypted daily backups, signed DPA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simple, Center-Friendly Pricing</h2>
+          <p>Start free on your own classroom mini-PC, or let us run everything for your team.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <span class="badge-ed badge-free">SELF-HOSTED</span>
+              <h3>Community Edition</h3>
+              <div class="price-num">$0</div>
+              <div class="price-sub">Forever · GNU AGPL-3.0</div>
+              <ul class="price-list">
+                <li>✓ Full live 16:9 study hall OS</li>
+                <li>✓ 3 starter companions &amp; 5 accessories</li>
+                <li>✓ Christmas 6-slot holiday demo skin</li>
+                <li>✓ Privacy masking, CSV export &amp; hard delete</li>
+                <li>✓ Single-command Docker Compose deploy</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer">Download on GitHub</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <span class="badge-ed badge-cloud">MOST POPULAR FOR CENTERS</span>
+              <h3>OrbitClass Cloud</h3>
+              <div class="price-num">$29<span style="font-size:16px;font-weight:600;">/mo</span></div>
+              <div class="price-sub">or $249/school year · per learning center</div>
+              <ul class="price-list">
+                <li>✓ Managed hosting, HTTPS &amp; daily backups</li>
+                <li>✓ All 10 auto-switching holiday classroom packs</li>
+                <li>✓ Full 340+ art studio (10+ companions, Lv5 desks)</li>
+                <li>✓ Parent daily homework &amp; quiz summary portal</li>
+                <li>✓ Multi-campus analytics &amp; priority support</li>
+              </ul>
+            </div>
+            <a class="btn btn-gold" href="https://github.com/yingyangzhang459003-maker/orbitclass/issues/new?template=cloud-early-access.yml" target="_blank" rel="noreferrer">Join Cloud Early Access</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <span class="badge-ed" style="background:#eef2f7;color:#2c4a6b;">ONE-TIME OPTIONAL</span>
+              <h3>Self-Host Setup Kit</h3>
+              <div class="price-num">$39</div>
+              <div class="price-sub">One-time · Keep running on your own hardware</div>
+              <ul class="price-list">
+                <li>✓ Turnkey reverse-proxy &amp; HTTPS templates</li>
+                <li>✓ Automated encrypted SQLite backup scripts</li>
+                <li>✓ Classroom TV kiosk auto-boot guide (Win/Linux)</li>
+                <li>✓ Priority setup Q&amp;A via GitHub Discussions</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="https://github.com/yingyangzhang459003-maker/orbitclass/discussions" target="_blank" rel="noreferrer">Request Setup Kit Info</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="selfhost" style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-head">
+          <h2>Self-Host in 2 Minutes</h2>
+          <p>Runs smoothly on any laptop, Mac mini, or $99 classroom mini-PC with Docker.</p>
+        </div>
+        <div class="code-box">
+          <code id="docker-cmd">git clone https://github.com/yingyangzhang459003-maker/orbitclass.git &amp;&amp; cd orbitclass &amp;&amp; docker compose up -d</code>
+          <button class="copy-btn" id="copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>OrbitClass</strong> · Open-Source After-School Classroom OS · Code licensed under
+        <a href="https://github.com/yingyangzhang459003-maker/orbitclass/blob/main/LICENSE" target="_blank" rel="noreferrer">AGPL-3.0</a>
+      </div>
+      <div style="display:flex;gap:16px;">
+        <a href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer">GitHub Source</a>
+        <a href="https://github.com/yingyangzhang459003-maker/orbitclass/blob/main/ASSETS_LICENSE.md" target="_blank" rel="noreferrer">Assets License</a>
+        <a href="https://github.com/yingyangzhang459003-maker/orbitclass/discussions" target="_blank" rel="noreferrer">Discussions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TABS = {
+      christmas: {
+        img: "./media/screen-christmas.png",
+        badge: "COMMUNITY EDITION · FREE & OPEN SOURCE",
+        badgeClass: "badge-ed badge-free",
+        title: "6-Slot Christmas Classroom Skin",
+        desc: "Community Edition ships the full holiday rendering engine with Christmas as a complete, ready-to-project sample theme.",
+        list: [
+          "Water cooler swaps to a twinkling Christmas tree with gift boxes & snow",
+          "Top garlands, chalk snowman, podium hot cocoa, and teacher Santa hat",
+          "Checked-in students subtly shiver with warm cocoa mugs and cold breath",
+          "One-click switch between Christmas Demo, Auto Calendar, and Daily Mode"
+        ],
+        ctaText: "Run Locally in 2 Minutes",
+        ctaHref: "#selfhost"
+      },
+      daily: {
+        img: "./media/screen-daily.png",
+        badge: "COMMUNITY EDITION · FREE & OPEN SOURCE",
+        badgeClass: "badge-ed badge-free",
+        title: "Calm Daily Study Hall Display",
+        desc: "Clean warm-paper classroom aesthetic engineered for all-evening visibility without distracting students.",
+        list: [
+          "Fixed 5×4 seating with PixiJS 8 animated companions and Lv1–2 desks",
+          "4-light homework tracker (Dictation, Recitation, Homework, Practice)",
+          "Side-docked Dictation Mini-Board and festive Star Leaderboard",
+          "Built-in 3-second Web Audio attention chime for hall monitors"
+        ],
+        ctaText: "Download on GitHub",
+        ctaHref: "https://github.com/yingyangzhang459003-maker/orbitclass"
+      },
+      console: {
+        img: "./media/screen-console.png",
+        badge: "COMMUNITY EDITION · FREE & OPEN SOURCE",
+        badgeClass: "badge-ed badge-free",
+        title: "Fast Teacher Operations Console",
+        desc: "Teachers check in students, flip task lights, and award points from any tablet while the wall TV updates live via SSE.",
+        list: [
+          "One-click Check In All and individual light toggles",
+          "Wallet point rewards (+10 pts) with immutable ledger entries",
+          "Weekly schedule blocks and batch quiz score entry built in",
+          "Role separation for Center Admin and Classroom Teachers"
+        ],
+        ctaText: "View Source Code",
+        ctaHref: "https://github.com/yingyangzhang459003-maker/orbitclass"
+      },
+      privacy: {
+        img: "./media/screen-students.png",
+        badge: "PRIVACY-FIRST ARCHITECTURE",
+        badgeClass: "badge-ed badge-free",
+        title: "Built for Real Tutoring Centers & Schools",
+        desc: "Designed from day one to help learning centers respect student privacy under FERPA, COPPA, and GDPR practices.",
+        list: [
+          "Display Name Masking (First Name + Last Initial) enabled by default",
+          "Per-student toggle to hide any seat from the wall projection",
+          "One-click CSV export with spreadsheet formula-injection protection",
+          "True cascading Hard Delete to permanently erase student records"
+        ],
+        ctaText: "Read Security Policy",
+        ctaHref: "https://github.com/yingyangzhang459003-maker/orbitclass/blob/main/SECURITY.md"
+      },
+      cloud: {
+        img: "./media/cloud-holidays-preview.jpg",
+        badge: "ORBITCLASS CLOUD · $29/MO OR $249/SCHOOL YR",
+        badgeClass: "badge-ed badge-cloud",
+        title: "All 10 Holiday Packs + Parent Portal + Managed Cloud",
+        desc: "Skip server maintenance and delight families all school year with automatic holiday themes and parent homework summaries.",
+        list: [
+          "All 10 auto-switching holiday packs (Halloween, Easter, Thanksgiving, Lunar New Year, Teachers' Day & more)",
+          "Full 340+ hand-illustrated art library: 10+ companions, 20+ items, Lv5 desks, Owl Wardrobe",
+          "Parent Portal with daily 4-light cards, quiz growth curves & AI weekly summaries",
+          "Managed HTTPS hosting, multi-campus analytics, daily backups & signed DPA"
+        ],
+        ctaText: "Join Cloud Early Access",
+        ctaHref: "https://github.com/yingyangzhang459003-maker/orbitclass/issues/new?template=cloud-early-access.yml"
+      }
+    };
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-tab");
+        const spec = TABS[key];
+        if (!spec) return;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("exp-img").src = spec.img;
+        const badge = document.getElementById("exp-badge");
+        badge.textContent = spec.badge;
+        badge.className = spec.badgeClass;
+        document.getElementById("exp-title").textContent = spec.title;
+        document.getElementById("exp-desc").textContent = spec.desc;
+        document.getElementById("exp-list").innerHTML = spec.list.map((t) => `<li>${t}</li>`).join("");
+        const cta = document.getElementById("exp-cta");
+        cta.textContent = spec.ctaText;
+        cta.href = spec.ctaHref;
+      });
+    });
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const cmd = document.getElementById("docker-cmd").textContent;
+      try {
+        await navigator.clipboard.writeText(cmd);
+        const btn = document.getElementById("copy-btn");
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy"), 1800);
+      } catch {}
+    });
+  </script>
+</body>
+</html>
