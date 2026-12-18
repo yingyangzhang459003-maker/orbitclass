@@ -3,44 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OrbitClass — Open-Source After-School Classroom OS</title>
+  <title>OrbitClass — Self-Hosted Live Classroom OS for Tutoring Centers &amp; Study Halls</title>
   <meta
     name="description"
-    content="Self-hosted live classroom display, 4-light homework verification, focus timers, point rewards, and holiday skins for tutoring centers and after-school study halls."
+    content="Open-source 16:9 classroom TV OS with PixiJS 8 animated seating, 4-light homework checkoffs, focus timers, privacy-masked display names, and a 6-slot Christmas skin. Try the 60-second live browser sandbox."
   />
+  <link rel="canonical" href="https://yingyangzhang459003-maker.github.io/orbitclass/" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OrbitClass" />
+  <meta property="og:title" content="OrbitClass — Open-Source Live Classroom OS for Study Halls" />
+  <meta
+    property="og:description"
+    content="Stop paying subscriptions just to save classroom screens. Self-host free with 1 Docker command — or try the 60-second interactive sandbox right in your browser."
+  />
+  <meta property="og:url" content="https://yingyangzhang459003-maker.github.io/orbitclass/" />
+  <meta property="og:image" content="https://yingyangzhang459003-maker.github.io/orbitclass/media/og-cover.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="OrbitClass live 16:9 classroom TV display with Christmas tree, snowfall, 4-light student desks, and focus timer" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OrbitClass — Open-Source Live Classroom OS for Study Halls" />
+  <meta
+    name="twitter:description"
+    content="Self-hosted PixiJS 8 classroom TV display, 4-light homework tracker, 3s attention chime, privacy masking, and Christmas holiday skin. Try the live sandbox now."
+  />
+  <meta name="twitter:image" content="https://yingyangzhang459003-maker.github.io/orbitclass/media/og-cover.png" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "OrbitClass",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Linux, macOS, Windows, Docker",
+      "license": "https://www.gnu.org/licenses/agpl-3.0.en.html",
+      "softwareVersion": "1.1.0",
+      "url": "https://yingyangzhang459003-maker.github.io/orbitclass/",
+      "downloadUrl": "https://github.com/yingyangzhang459003-maker/orbitclass",
+      "screenshot": "https://yingyangzhang459003-maker.github.io/orbitclass/media/og-cover.png",
+      "description": "Self-hosted open-source live classroom operating system for tutoring centers and after-school study halls featuring PixiJS 8 animated seating, 4-light homework tracking, focus timers, privacy-masked TV display, and holiday skins.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Community Edition (Self-Hosted)",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "OrbitClass Cloud",
+          "price": "29",
+          "priceCurrency": "USD"
+        }
+      ]
+    }
+  </script>
+
   <style>
     :root {
       --bg: #f4f2eb;
       --surface: #ffffff;
       --warm: #faf8f2;
       --ink: #1d2a24;
-      --muted: #5a6a62;
+      --muted: #55665d;
       --board: #22392f;
-      --board-deep: #182b23;
+      --board-deep: #172921;
       --gold: #f3cd5b;
       --jade: #2e9e6a;
       --coral: #cf534d;
       --border: #e2ddd0;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
+      overflow-x: hidden;
     }
     a { color: inherit; }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
 
     header {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(255, 255, 255, 0.92);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 17px; }
     .brand-mark {
@@ -48,7 +106,7 @@
       background: var(--board); color: var(--gold);
       display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px;
     }
-    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 13px; font-weight: 700; color: var(--muted); }
     .nav-links a { text-decoration: none; }
     .nav-links a:hover { color: var(--ink); }
 
@@ -60,11 +118,11 @@
     .btn-primary { background: var(--board); color: #fff; }
     .btn-primary:hover { background: var(--board-deep); transform: translateY(-1px); }
     .btn-gold { background: var(--gold); color: var(--board-deep); }
-    .btn-gold:hover { background: #f7d97a; transform: translateY(-1px); }
+    .btn-gold:hover { background: #f7da7d; transform: translateY(-1px); }
     .btn-outline { background: #fff; color: var(--ink); border-color: var(--border); }
     .btn-outline:hover { background: var(--warm); }
 
-    .hero { padding: 56px 0 42px; text-align: center; }
+    .hero { padding: 48px 0 34px; text-align: center; }
     .pill {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 14px; border-radius: 999px;
@@ -72,31 +130,162 @@
       border: 1px solid #c2e5d2;
     }
     h1 {
-      font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.025em;
-      margin: 18px auto 14px; max-width: 820px; font-weight: 900;
+      font-size: clamp(30px, 4.8vw, 50px); line-height: 1.1; letter-spacing: -0.025em;
+      margin: 16px auto 12px; max-width: 860px; font-weight: 900;
     }
     .hero p {
-      font-size: 17px; color: var(--muted); max-width: 680px; margin: 0 auto 26px;
+      font-size: 16.5px; color: var(--muted); max-width: 710px; margin: 0 auto 24px;
     }
-    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 34px; }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 30px; }
+
+    /* Interactive 60-Second Classroom Sandbox */
+    .sandbox-wrap {
+      background: #f8f6ef; border: 2px solid #d7d1c1; border-radius: 24px;
+      box-shadow: 0 22px 58px rgba(24, 43, 35, 0.14);
+      overflow: hidden; position: relative; text-align: left;
+    }
+    .sandbox-wrap.is-xmas {
+      background: linear-gradient(180deg, #f3f7f4 0%, #f8f6ef 42%);
+      border-color: #c2d7cb;
+    }
+    .xmas-garland {
+      display: none; height: 26px; width: 100%;
+      background: repeating-linear-gradient(90deg, #2b664e 0 32px, #3b8064 32px 64px);
+      position: relative; overflow: hidden;
+    }
+    .sandbox-wrap.is-xmas .xmas-garland { display: flex; align-items: center; justify-content: space-around; }
+    .bulb {
+      width: 10px; height: 10px; border-radius: 50%;
+      animation: sbGlow 2.2s ease-in-out infinite;
+    }
+    @keyframes sbGlow { 0%,100% { opacity: 0.55; transform: scale(0.88); } 50% { opacity: 1; transform: scale(1.18); } }
+
+    .sb-top {
+      background: var(--board); color: #f1f5f2; padding: 16px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      border-bottom: 5px solid #7d6550;
+    }
+    .sb-title-block h2 { margin: 0; font-size: 19px; font-weight: 800; color: #fff; }
+    .sb-title-block small { color: #b9cdc0; font-size: 12px; display: block; margin-top: 2px; }
+    .sb-metrics { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .sb-clock {
+      font-size: 32px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em; line-height: 1;
+    }
+    .sb-counter {
+      background: rgba(255, 255, 255, 0.1); padding: 6px 12px; border-radius: 10px;
+      font-size: 12px; font-weight: 700;
+    }
+    .sb-counter strong { color: var(--gold); font-size: 16px; }
+
+    .sb-controls {
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 18px;
+      background: #efece2; border-bottom: 1px solid var(--border); align-items: center;
+    }
+    .sb-btn {
+      padding: 7px 12px; border-radius: 10px; border: 1px solid #d5cfc0; background: #fff;
+      font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer; transition: 0.14s;
+    }
+    .sb-btn:hover { background: #f5f2e9; }
+    .sb-btn.active { background: var(--board); color: #fff; border-color: var(--board); }
+    .sb-btn.xmas-on { background: #b2372f; color: #fff8e4; border-color: #9e2a23; }
+    .sb-btn.chime { background: #fdece9; color: #a73426; border-color: #f0bfb8; }
+    .sb-status {
+      margin-left: auto; font-size: 12px; font-weight: 700; color: #1d6c47;
+      background: #e6f5ed; padding: 5px 11px; border-radius: 999px;
+    }
+
+    .sb-body {
+      display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 18px; position: relative;
+    }
+    .sb-corridor {
+      background: #e5efe9; border: 1px solid #cddcd3; border-radius: 16px; padding: 14px 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center;
+    }
+    .sb-corridor-title { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #2b4c3d; text-transform: uppercase; }
+    .sb-landmark-label { font-size: 12px; font-weight: 700; color: #3d5247; margin-top: 6px; }
+
+    .sb-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    }
+    .seat-card {
+      background: #fff; border: 1.5px solid #e4dfd2; border-radius: 16px; padding: 12px 10px;
+      display: flex; flex-direction: column; align-items: center; position: relative; transition: 0.15s;
+    }
+    .seat-card.done { border-color: #e4b844; background: #fffdf6; }
+    .seat-card.pulse {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 6px rgba(207, 83, 77, 0.22);
+    }
+    .seat-tag {
+      position: absolute; top: 8px; left: 8px; font-size: 10px; font-weight: 800;
+      padding: 2px 6px; border-radius: 6px; background: #f1eee5; color: #54645c;
+    }
+    .seat-pts {
+      position: absolute; top: 8px; right: 8px; font-size: 11px; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px; background: #fff4d6; color: #7e5204;
+      font-variant-numeric: tabular-nums;
+    }
+    .avatar-stage {
+      width: 118px; height: 104px; position: relative; margin-top: 10px;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .avatar-animal {
+      width: 74px; height: auto; position: absolute; bottom: 24px; z-index: 2;
+      transition: transform 0.2s;
+    }
+    .sandbox-wrap.is-xmas .avatar-animal { animation: sbShiver 5s ease-in-out infinite; }
+    @keyframes sbShiver { 0%,86%,100% { transform: translateX(0); } 89%,93% { transform: translateX(-2px); } 91%,95% { transform: translateX(2px); } }
+    .avatar-scarf {
+      width: 44px; position: absolute; bottom: 38px; z-index: 3; pointer-events: none;
+    }
+    .avatar-desk {
+      width: 108px; height: auto; position: relative; z-index: 4;
+    }
+    .seat-name {
+      font-size: 13.5px; font-weight: 800; margin: 6px 0 8px; display: flex; align-items: center; gap: 4px;
+    }
+    .lights-row { display: flex; gap: 5px; margin-bottom: 8px; }
+    .light-btn {
+      width: 28px; height: 28px; border-radius: 50%; border: 2px solid #c2cbc7; background: #fff;
+      font-size: 11px; font-weight: 800; color: #74847c; cursor: pointer; transition: 0.14s;
+    }
+    .light-btn.on { background: var(--jade); border-color: var(--jade); color: #fff; transform: scale(1.06); }
+    .seat-actions { display: flex; gap: 5px; width: 100%; }
+    .mini-act {
+      flex: 1; padding: 5px 4px; border-radius: 8px; border: 1px solid #e2ddd0; background: #faf8f2;
+      font-size: 10.5px; font-weight: 700; color: #36473e; cursor: pointer;
+    }
+    .mini-act:hover { background: #eee9dc; }
+    .mini-act.owned { background: #e8f5ee; color: #1b6543; border-color: #bde2cd; }
+
+    /* Snow dots inside sandbox */
+    .snow-layer {
+      display: none; pointer-events: none; position: absolute; inset: 0; overflow: hidden; z-index: 8;
+    }
+    .sandbox-wrap.is-xmas .snow-layer { display: block; }
+    .flake {
+      position: absolute; top: -10px; width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9); box-shadow: 0 0 4px rgba(130, 175, 190, 0.5);
+      animation: sbFall linear infinite;
+    }
+    @keyframes sbFall { to { transform: translateY(520px) translateX(18px); opacity: 0.2; } }
 
     .stage-frame {
       background: var(--board); border-radius: 22px; padding: 12px;
-      box-shadow: 0 24px 60px rgba(24, 43, 35, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 22px 54px rgba(24, 43, 35, 0.14);
     }
     .stage-frame img { width: 100%; display: block; border-radius: 14px; }
     .stage-caption {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      padding: 10px 8px 2px; color: #c7d9ce; font-size: 12px;
+      padding: 10px 8px 2px; color: #c7d9ce; font-size: 12px; gap: 8px;
     }
 
-    section { padding: 54px 0; }
-    .section-head { text-align: center; max-width: 720px; margin: 0 auto 30px; }
-    .section-head h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    section { padding: 48px 0; }
+    .section-head { text-align: center; max-width: 740px; margin: 0 auto 26px; }
+    .section-head h2 { font-size: clamp(24px, 3.2vw, 31px); margin: 0 0 8px; letter-spacing: -0.02em; }
     .section-head p { margin: 0; color: var(--muted); font-size: 15px; }
 
-    /* Interactive Edition Explorer */
     .explorer {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 22px; padding: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
@@ -109,34 +298,25 @@
     .tab-btn.active { background: var(--board); color: #fff; border-color: var(--board); }
     .tab-btn.cloud.active { background: #9b2622; color: #ffe7a8; border-color: #9b2622; }
     .explorer-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 22px; align-items: center; }
-    .explorer-media {
-      border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #ece9e0;
-    }
+    .explorer-media { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #ece9e0; }
     .explorer-media img { width: 100%; display: block; }
     .explorer-copy h3 { margin: 0 0 8px; font-size: 21px; }
     .explorer-copy p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
     .explorer-copy ul { margin: 0 0 18px; padding-left: 18px; font-size: 13.5px; }
     .explorer-copy li { margin-bottom: 6px; }
-    .badge-ed {
-      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
-      margin-bottom: 10px;
-    }
+    .badge-ed { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; margin-bottom: 10px; }
     .badge-free { background: #e8f5ee; color: #1b6543; }
     .badge-cloud { background: #fff3d4; color: #855200; }
 
-    /* Comparison Table */
-    .table-wrap {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow-x: auto;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid #efece2; }
-    th { background: var(--warm); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid #efece2; }
+    th { background: var(--warm); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
     tr:last-child td { border-bottom: none; }
 
-    /* Pricing */
     .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .price-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 26px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .price-card.featured {
@@ -144,32 +324,47 @@
       box-shadow: 0 20px 44px rgba(34, 57, 47, 0.22);
     }
     .price-card h3 { margin: 0 0 6px; font-size: 19px; }
-    .price-num { font-size: 36px; font-weight: 900; margin: 12px 0 4px; letter-spacing: -0.02em; }
-    .price-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .price-num { font-size: 36px; font-weight: 900; margin: 10px 0 4px; letter-spacing: -0.02em; }
+    .price-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .price-card.featured .price-sub { color: #c4d6cb; }
-    .price-list { list-style: none; padding: 0; margin: 0 0 22px; font-size: 13.5px; }
+    .price-list { list-style: none; padding: 0; margin: 0 0 20px; font-size: 13.5px; }
     .price-list li { padding: 5px 0; }
 
-    /* Code box */
+    /* Non-GitHub-Friendly Early Access Builder */
+    .waitlist-card {
+      margin-top: 24px; background: #fff; border: 1px solid var(--border); border-radius: 20px;
+      padding: 22px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: center;
+    }
+    .wl-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .wl-fields label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .wl-fields input, .wl-fields select {
+      width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid #d8d2c4;
+      background: var(--warm); font-size: 13px; font-family: inherit;
+    }
+
     .code-box {
-      background: #172720; color: #eaf4ee; border-radius: 16px; padding: 18px 20px;
+      background: #172720; color: #eaf4ee; border-radius: 16px; padding: 16px 20px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      max-width: 720px; margin: 0 auto;
+      max-width: 760px; margin: 0 auto;
     }
+    .code-box code { word-break: break-all; }
     .copy-btn {
-      background: rgba(255, 255, 255, 0.12); color: var(--gold); border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: rgba(255, 255, 255, 0.12); color: var(--gold); border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px; padding: 7px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
-    footer {
-      border-top: 1px solid var(--border); background: #fff; padding: 28px 0; font-size: 13px; color: var(--muted);
-    }
+    footer { border-top: 1px solid var(--border); background: #fff; padding: 26px 0; font-size: 13px; color: var(--muted); }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
-    @media (max-width: 860px) {
-      .explorer-grid, .pricing-grid { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .sb-body, .explorer-grid, .pricing-grid, .waitlist-card { grid-template-columns: 1fr; }
+      .sb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .sb-grid, .wl-fields { grid-template-columns: 1fr; }
+      .sb-status { margin-left: 0; }
     }
   </style>
 </head>
@@ -181,14 +376,15 @@
         <span>OrbitClass</span>
       </a>
       <div class="nav-links">
-        <a href="#explorer">Interactive Preview</a>
-        <a href="#compare">Community vs Cloud</a>
+        <a href="#sandbox">Interactive Sandbox</a>
+        <a href="#explorer">Screenshots</a>
+        <a href="#compare">vs Alternatives</a>
         <a href="#pricing">Pricing</a>
         <a href="#selfhost">Self-Host</a>
       </div>
       <div style="display:flex;gap:8px;">
-        <a class="btn btn-outline" style="padding:8px 14px;font-size:13px;" href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer">GitHub Repo</a>
-        <a class="btn btn-primary" style="padding:8px 14px;font-size:13px;" href="https://github.com/yingyangzhang459003-maker/orbitclass/issues/new?template=cloud-early-access.yml" target="_blank" rel="noreferrer">Cloud Early Access</a>
+        <a class="btn btn-outline" style="padding:8px 13px;font-size:13px;" href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn btn-primary" style="padding:8px 13px;font-size:13px;" href="#sandbox">Try Sandbox</a>
       </div>
     </div>
   </header>
@@ -196,33 +392,89 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="pill">🎄 Open-Source AGPL-3.0 · Self-Host Free Forever · 6-Slot Holiday Engine</span>
+        <span class="pill">🎄 AGPL-3.0 Open Source · Zero Tracking · No Paywall to Save Classroom Layouts</span>
         <h1>The Live Classroom OS for After-School Study Halls</h1>
         <p>
-          Put a calm, animated 16:9 study display on your classroom TV: fixed 5×4 seating, 4-light
-          homework tracking, focus timers, point wallets, privacy masking, and seasonal holiday
-          themes.
+          Put a calm, animated 16:9 study display on your classroom TV — with 4-light homework
+          checkoffs, focus timers, point wallets, privacy-masked display names, and a 6-slot
+          Christmas skin. <strong>Click around the live browser sandbox below right now (zero install).</strong>
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer">
+          <a class="btn btn-primary" href="#sandbox">🎮 Play 60s Live Sandbox</a>
+          <a class="btn btn-gold" href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer">
             Self-Host Free on GitHub
           </a>
-          <a class="btn btn-gold" href="https://github.com/yingyangzhang459003-maker/orbitclass/issues/new?template=cloud-early-access.yml" target="_blank" rel="noreferrer">
-            Join OrbitClass Cloud ($29/mo)
-          </a>
-          <a class="btn btn-outline" href="https://github.com/yingyangzhang459003-maker/orbitclass/discussions" target="_blank" rel="noreferrer">
-            Ask in GitHub Discussions
-          </a>
+          <a class="btn btn-outline" href="#pricing">Compare Community vs Cloud</a>
         </div>
 
+        <!-- LIVE ZERO-INSTALL INTERACTIVE CLASSROOM SANDBOX -->
+        <div id="sandbox" class="sandbox-wrap is-xmas" data-sandbox="1">
+          <div class="xmas-garland" aria-hidden="true">
+            <span class="bulb" style="background:#ffe99e;animation-delay:0s"></span>
+            <span class="bulb" style="background:#f58067;animation-delay:0.4s"></span>
+            <span class="bulb" style="background:#9ad9bc;animation-delay:0.8s"></span>
+            <span class="bulb" style="background:#ffe99e;animation-delay:1.2s"></span>
+            <span class="bulb" style="background:#f58067;animation-delay:1.6s"></span>
+            <span class="bulb" style="background:#9ad9bc;animation-delay:2.0s"></span>
+            <span class="bulb" style="background:#ffe99e;animation-delay:0.3s"></span>
+            <span class="bulb" style="background:#f58067;animation-delay:1.1s"></span>
+          </div>
+          <div class="snow-layer" aria-hidden="true">
+            <span class="flake" style="left:8%;animation-duration:7s;animation-delay:0s"></span>
+            <span class="flake" style="left:22%;animation-duration:9s;animation-delay:1.4s"></span>
+            <span class="flake" style="left:39%;animation-duration:8s;animation-delay:0.6s"></span>
+            <span class="flake" style="left:58%;animation-duration:10s;animation-delay:2.1s"></span>
+            <span class="flake" style="left:75%;animation-duration:7.5s;animation-delay:0.9s"></span>
+            <span class="flake" style="left:90%;animation-duration:8.5s;animation-delay:1.8s"></span>
+          </div>
+
+          <div class="sb-top">
+            <div class="sb-title-block">
+              <h2>Interactive Classroom Sandbox · Study Lab A</h2>
+              <small>Click D · R · H · P lights, award points, upgrade desks, ring the 3s chime, or toggle Christmas mode</small>
+            </div>
+            <div class="sb-metrics">
+              <div class="sb-counter">All 4 Lights: <strong id="sb-done-count">2</strong> / 6</div>
+              <div class="sb-clock" id="sb-clock">25:00</div>
+            </div>
+          </div>
+
+          <div class="sb-controls">
+            <button type="button" class="sb-btn active" id="sb-timer-btn">▶ Start Focus</button>
+            <button type="button" class="sb-btn xmas-on" id="sb-holiday-btn">🎄 Christmas: ON</button>
+            <button type="button" class="sb-btn chime" id="sb-chime-btn">🔔 Test 3s Attention Chime</button>
+            <button type="button" class="sb-btn" id="sb-mask-btn">🔒 Privacy Mask: Emma C.</button>
+            <button type="button" class="sb-btn" id="sb-preset-btn">📚 Labels: D·R·H·P</button>
+            <button type="button" class="sb-btn" id="sb-reset-btn">↺ Reset</button>
+            <span class="sb-status" id="sb-status">Try clicking a light (D/R/H/P) or +10 pts!</span>
+          </div>
+
+          <div class="sb-body">
+            <div class="sb-corridor">
+              <div class="sb-corridor-title">Corridor Slot #5</div>
+              <div id="sb-landmark" style="margin:8px 0;"></div>
+              <div class="sb-landmark-label" id="sb-landmark-label">Twinkling Christmas Tree &amp; Gifts</div>
+            </div>
+            <div class="sb-grid" id="sb-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-head">
+          <h2>See the Full 16:9 PixiJS 8 Classroom in Action</h2>
+          <p>Recorded directly from OrbitClass Community Edition running locally on SQLite WAL at 30 fps.</p>
+        </div>
         <div class="stage-frame">
           <img
-            src="./media/orbitclass-christmas-demo.gif"
+            src="./media/ph-hero-demo.gif"
             alt="OrbitClass live classroom display with Christmas tree, twinkling lights, snowfall, focus countdown, and 4-light student desks"
           />
           <div class="stage-caption">
-            <span>Recorded directly from OrbitClass Community Edition (PixiJS 8 WebGL, 30 fps)</span>
-            <span>Christmas sample holiday skin included out of the box · 9 more packs in Cloud</span>
+            <span>Full 5×4 PixiJS 8 WebGL seating · Teacher tablet sync via SSE · Keyboard TV Kiosk shortcuts (F / Space / H / M)</span>
+            <span>Christmas sample skin free forever · 9 more holiday packs in Cloud</span>
           </div>
         </div>
       </div>
@@ -231,8 +483,8 @@
     <section id="explorer">
       <div class="container">
         <div class="section-head">
-          <h2>Explore Community Edition vs OrbitClass Cloud</h2>
-          <p>Click through real screens from the self-hosted engine and preview the Cloud seasonal art studio.</p>
+          <h2>Explore Every Screen — Community vs Cloud</h2>
+          <p>Switch tabs to inspect real screenshots from the self-hosted release and the 10-holiday Cloud art studio.</p>
         </div>
 
         <div class="explorer">
@@ -240,7 +492,7 @@
             <button class="tab-btn active" data-tab="christmas">🎄 Christmas Display (Free Sample)</button>
             <button class="tab-btn" data-tab="daily">☀️ Daily Classroom</button>
             <button class="tab-btn" data-tab="console">📋 Teacher Console</button>
-            <button class="tab-btn" data-tab="privacy">🔒 Privacy &amp; CSV</button>
+            <button class="tab-btn" data-tab="privacy">🔒 Privacy &amp; Admin CSV</button>
             <button class="tab-btn cloud" data-tab="cloud">✨ Cloud Edition (10 Holidays + Parents)</button>
           </div>
 
@@ -259,7 +511,7 @@
                 <li>Water cooler swaps to a twinkling Christmas tree with gift boxes &amp; snow</li>
                 <li>Top garlands, chalk snowman, podium hot cocoa, and teacher Santa hat</li>
                 <li>Checked-in students subtly shiver with warm cocoa mugs and cold breath</li>
-                <li>One-click switch between Christmas Demo, Auto Calendar, and Daily Mode</li>
+                <li>Press <code>H</code> anytime to switch Christmas Demo, Auto Calendar, or Daily Mode</li>
               </ul>
               <a id="exp-cta" class="btn btn-primary" href="#selfhost">Run Locally in 2 Minutes</a>
             </div>
@@ -268,46 +520,58 @@
       </div>
     </section>
 
-    <section id="compare" style="padding-top: 12px;">
+    <section id="compare" style="padding-top: 8px;">
       <div class="container">
         <div class="section-head">
-          <h2>Clear Open-Core Boundary</h2>
-          <p>Free inside the classroom forever. Paid cloud for zero-ops hosting, parent portals, and 340+ seasonal artworks.</p>
+          <h2>How OrbitClass Compares</h2>
+          <p>Built specifically for the classroom wall TV — with zero tracking, zero district filter blocks, and zero subscriptions required to save your screens.</p>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Feature Area</th>
-                <th>Community Edition ($0)</th>
-                <th>OrbitClass Cloud ($29/mo)</th>
+                <th>Capability</th>
+                <th>OrbitClass Community ($0)</th>
+                <th>Classroomscreen</th>
+                <th>ClassDojo</th>
+                <th>TutorBird / Teachworks</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Live Classroom Engine</strong></td>
-                <td>Full 5×4 PixiJS stage, 4 lights, timers, blackboard, dictation board, 3s alert chime</td>
-                <td>Same open engine + zero-downtime cloud updates</td>
+                <td><strong>Save Unlimited Screens &amp; Rosters</strong></td>
+                <td>✅ Free forever (local SQLite)</td>
+                <td>❌ Paid Pro ($36/yr)</td>
+                <td>✅ Cloud account</td>
+                <td>✅ Paid SaaS</td>
               </tr>
               <tr>
-                <td><strong>Companion Art &amp; Desks</strong></td>
-                <td>3 animated companions (Cat, Pony, Monkey) · 5 accessories · Desks Lv1–2</td>
-                <td>10+ companions incl. seasonal mythics · 20+ items · Desks Lv1–5 · Owl Wardrobe</td>
+                <td><strong>Works Offline / No School IT Blocks</strong></td>
+                <td>✅ 100% self-hosted on LAN</td>
+                <td>❌ Cloud website</td>
+                <td>❌ Cloud app</td>
+                <td>❌ Cloud SaaS</td>
               </tr>
               <tr>
-                <td><strong>Holiday Classroom Skins</strong></td>
-                <td>Engine + 1 sample theme (Christmas)</td>
-                <td>All 10 auto-switching international &amp; school holiday packs</td>
+                <td><strong>Zero Student Tracking &amp; Parent Upsells</strong></td>
+                <td>✅ Zero telemetry or ads</td>
+                <td>⚠️ Cloud hosted</td>
+                <td>❌ Frequent Plus prompts</td>
+                <td>✅ Paid SaaS</td>
               </tr>
               <tr>
-                <td><strong>Parent Reports &amp; Portals</strong></td>
-                <td>Not included (self-hosted inside classroom)</td>
-                <td>Parent daily homework cards, quiz growth charts &amp; AI weekly summaries</td>
+                <td><strong>TV Privacy Masking + Hard Delete</strong></td>
+                <td>✅ Default (`Emma C.`) + Admin erase</td>
+                <td>❌ Manual</td>
+                <td>❌ Cloud profile</td>
+                <td>N/A (front-desk billing)</td>
               </tr>
               <tr>
-                <td><strong>Operations &amp; Privacy</strong></td>
-                <td>Display masking, CSV export, hard delete, Docker self-host</td>
-                <td>Multi-campus analytics, encrypted daily backups, signed DPA</td>
+                <td><strong>Pricing</strong></td>
+                <td><strong>$0 forever (AGPL-3.0)</strong></td>
+                <td>$0 limited / $36/yr Pro</td>
+                <td>Free + Plus upsells</td>
+                <td>$17–$188+/mo (+ per-lesson)</td>
               </tr>
             </tbody>
           </table>
@@ -319,7 +583,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Simple, Center-Friendly Pricing</h2>
-          <p>Start free on your own classroom mini-PC, or let us run everything for your team.</p>
+          <p>Everything inside the classroom stays free and open-source forever. Optional Cloud hosting funds ongoing art &amp; parent features.</p>
         </div>
         <div class="pricing-grid">
           <div class="price-card">
@@ -329,11 +593,11 @@
               <div class="price-num">$0</div>
               <div class="price-sub">Forever · GNU AGPL-3.0</div>
               <ul class="price-list">
-                <li>✓ Full live 16:9 study hall OS</li>
+                <li>✓ Full live 16:9 study hall OS + TV Kiosk shortcuts</li>
                 <li>✓ 3 starter companions &amp; 5 accessories</li>
                 <li>✓ Christmas 6-slot holiday demo skin</li>
-                <li>✓ Privacy masking, CSV export &amp; hard delete</li>
-                <li>✓ Single-command Docker Compose deploy</li>
+                <li>✓ Privacy masking, admin CSV export &amp; hard delete</li>
+                <li>✓ Single-command Docker Compose + Self-Hosting Guide</li>
               </ul>
             </div>
             <a class="btn btn-outline" href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer">Download on GitHub</a>
@@ -346,14 +610,14 @@
               <div class="price-num">$29<span style="font-size:16px;font-weight:600;">/mo</span></div>
               <div class="price-sub">or $249/school year · per learning center</div>
               <ul class="price-list">
-                <li>✓ Managed hosting, HTTPS &amp; daily backups</li>
+                <li>✓ Managed HTTPS hosting &amp; daily encrypted backups</li>
                 <li>✓ All 10 auto-switching holiday classroom packs</li>
                 <li>✓ Full 340+ art studio (10+ companions, Lv5 desks)</li>
                 <li>✓ Parent daily homework &amp; quiz summary portal</li>
-                <li>✓ Multi-campus analytics &amp; priority support</li>
+                <li>✓ Multi-campus analytics &amp; signed DPA</li>
               </ul>
             </div>
-            <a class="btn btn-gold" href="https://github.com/yingyangzhang459003-maker/orbitclass/issues/new?template=cloud-early-access.yml" target="_blank" rel="noreferrer">Join Cloud Early Access</a>
+            <a class="btn btn-gold" href="#waitlist">Request Cloud Early Access</a>
           </div>
 
           <div class="price-card">
@@ -363,23 +627,70 @@
               <div class="price-num">$39</div>
               <div class="price-sub">One-time · Keep running on your own hardware</div>
               <ul class="price-list">
-                <li>✓ Turnkey reverse-proxy &amp; HTTPS templates</li>
+                <li>✓ Turnkey Caddy/Nginx HTTPS reverse-proxy pack</li>
                 <li>✓ Automated encrypted SQLite backup scripts</li>
-                <li>✓ Classroom TV kiosk auto-boot guide (Win/Linux)</li>
+                <li>✓ Classroom TV Kiosk auto-boot pack (Win/Linux/Pi)</li>
                 <li>✓ Priority setup Q&amp;A via GitHub Discussions</li>
               </ul>
             </div>
-            <a class="btn btn-outline" href="https://github.com/yingyangzhang459003-maker/orbitclass/discussions" target="_blank" rel="noreferrer">Request Setup Kit Info</a>
+            <a class="btn btn-outline" href="#waitlist">Request Setup Kit</a>
+          </div>
+        </div>
+
+        <!-- Teacher-Friendly Early Access Builder (works with or without a GitHub account) -->
+        <div id="waitlist" class="waitlist-card">
+          <div>
+            <span class="badge-ed badge-cloud">EARLY ACCESS BUILDER</span>
+            <h3 style="margin:0 0 8px;font-size:20px;">Interested in Cloud Edition or the $39 Setup Kit?</h3>
+            <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted);">
+              Pick your center size below. Open a pre-filled GitHub Early Access request in one click —
+              or copy your request brief cleanly if you don't use GitHub yet.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" class="btn btn-primary" id="wl-open-gh">Open Pre-Filled Request on GitHub ↗</button>
+              <button type="button" class="btn btn-outline" id="wl-copy-btn">Copy Request Brief</button>
+            </div>
+            <div id="wl-feedback" style="margin-top:8px;font-size:12px;font-weight:700;color:#1b6543;"></div>
+          </div>
+          <div class="wl-fields">
+            <div>
+              <label for="wl-center">Learning Center / School</label>
+              <input id="wl-center" placeholder="e.g. Maple Grove Tutoring" />
+            </div>
+            <div>
+              <label for="wl-plan">Interested Plan</label>
+              <select id="wl-plan">
+                <option value="OrbitClass Cloud ($29/mo)">OrbitClass Cloud ($29/mo)</option>
+                <option value="OrbitClass Cloud ($249/school yr)">OrbitClass Cloud ($249/school yr)</option>
+                <option value="Self-Host Setup Kit ($39 one-time)">Self-Host Setup Kit ($39)</option>
+              </select>
+            </div>
+            <div>
+              <label for="wl-rooms">Classrooms / Rooms</label>
+              <select id="wl-rooms">
+                <option value="1-2 rooms">1–2 classrooms</option>
+                <option value="3-5 rooms">3–5 classrooms</option>
+                <option value="6+ / multi-campus">6+ / Multi-campus</option>
+              </select>
+            </div>
+            <div>
+              <label for="wl-need">Top Priority Feature</label>
+              <select id="wl-need">
+                <option value="All 10 Holiday Packs + Full Art Library">All 10 Holiday Packs + Art</option>
+                <option value="Parent Daily Homework Portal">Parent Daily Homework Portal</option>
+                <option value="Zero-Ops Managed Hosting & DPA">Managed Hosting &amp; DPA</option>
+              </select>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="selfhost" style="padding-top: 10px;">
+    <section id="selfhost" style="padding-top: 8px;">
       <div class="container">
         <div class="section-head">
           <h2>Self-Host in 2 Minutes</h2>
-          <p>Runs smoothly on any laptop, Mac mini, or $99 classroom mini-PC with Docker.</p>
+          <p>Runs smoothly on any laptop, Mac mini, Raspberry Pi, or $99 mini-PC. Full Kiosk &amp; HTTPS instructions in <a href="https://github.com/yingyangzhang459003-maker/orbitclass/blob/main/SELF_HOSTING.md" target="_blank" rel="noreferrer" style="text-decoration:underline;font-weight:700;">SELF_HOSTING.md</a>.</p>
         </div>
         <div class="code-box">
           <code id="docker-cmd">git clone https://github.com/yingyangzhang459003-maker/orbitclass.git &amp;&amp; cd orbitclass &amp;&amp; docker compose up -d</code>
@@ -392,11 +703,12 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong>OrbitClass</strong> · Open-Source After-School Classroom OS · Code licensed under
+        <strong>OrbitClass v1.1.0</strong> · Open-Source After-School Classroom OS · Code licensed under
         <a href="https://github.com/yingyangzhang459003-maker/orbitclass/blob/main/LICENSE" target="_blank" rel="noreferrer">AGPL-3.0</a>
       </div>
-      <div style="display:flex;gap:16px;">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
         <a href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer">GitHub Source</a>
+        <a href="https://github.com/yingyangzhang459003-maker/orbitclass/blob/main/SELF_HOSTING.md" target="_blank" rel="noreferrer">Self-Hosting Guide</a>
         <a href="https://github.com/yingyangzhang459003-maker/orbitclass/blob/main/ASSETS_LICENSE.md" target="_blank" rel="noreferrer">Assets License</a>
         <a href="https://github.com/yingyangzhang459003-maker/orbitclass/discussions" target="_blank" rel="noreferrer">Discussions</a>
       </div>
@@ -404,6 +716,254 @@
   </footer>
 
   <script>
+    // --- 1. Interactive 60-Second Classroom Sandbox (Zero Backend, Pure Memory State) ---
+    const INITIAL_STUDENTS = [
+      { id: "s1", seat: "A1", first: "Emma", last: "Carter", species: "cat", pts: 95, desk: 2, scarf: true, lights: [true, true, true, true] },
+      { id: "s2", seat: "A2", first: "Liam", last: "Nguyen", species: "pony", pts: 60, desk: 1, scarf: false, lights: [true, true, true, false] },
+      { id: "s3", seat: "A3", first: "Sophia", last: "Patel", species: "monkey", pts: 120, desk: 2, scarf: true, lights: [true, true, true, true] },
+      { id: "s4", seat: "B1", first: "Noah", last: "Kim", species: "cat", pts: 45, desk: 1, scarf: false, lights: [true, false, true, false] },
+      { id: "s5", seat: "B2", first: "Olivia", last: "Martinez", species: "pony", pts: 70, desk: 1, scarf: true, lights: [true, true, false, false] },
+      { id: "s6", seat: "B3", first: "Ethan", last: "Brooks", species: "monkey", pts: 55, desk: 1, scarf: false, lights: [true, false, false, false] },
+    ];
+    const LABEL_PRESETS = [
+      { id: "study", badge: "📚 Labels: D·R·H·P", shorts: ["D", "R", "H", "P"], names: ["Dictation", "Recitation", "Homework", "Practice"] },
+      { id: "k12", badge: "🏫 Labels: R·M·L·E", shorts: ["R", "M", "L", "E"], names: ["Reading", "Math", "Lab", "Exit Ticket"] },
+    ];
+    let sbPresetIdx = 0;
+
+    let sbStudents = JSON.parse(JSON.stringify(INITIAL_STUDENTS));
+    let sbChristmas = true;
+    let sbMasked = true;
+    let sbSec = 1500;
+    let sbRunning = false;
+    let sbTimerHandle = null;
+    let sbPulseId = null;
+
+    const TREE_SVG = `
+      <svg viewBox="0 0 140 165" width="128" height="150" aria-hidden="true">
+        <ellipse cx="70" cy="154" rx="56" ry="9" fill="#b7cfc6"/>
+        <rect x="61" y="114" width="18" height="34" rx="4" fill="#a8744d"/>
+        <path d="M70 18 L24 72 H116 Z" fill="#3a7d62"/>
+        <path d="M70 46 L16 106 H124 Z" fill="#2f6c53"/>
+        <path d="M70 76 L10 138 H130 Z" fill="#255b46"/>
+        <polygon points="70,4 74,15 86,15 76,22 80,34 70,27 60,34 64,22 54,15 66,15" fill="#f3cd5b"/>
+        <circle cx="54" cy="64" r="5" fill="#f58067" class="bulb"/>
+        <circle cx="84" cy="68" r="5" fill="#ffe99e" class="bulb"/>
+        <circle cx="44" cy="96" r="5" fill="#9ad9bc" class="bulb"/>
+        <circle cx="72" cy="100" r="5" fill="#f58067" class="bulb"/>
+        <circle cx="98" cy="94" r="5" fill="#ffe99e" class="bulb"/>
+        <circle cx="34" cy="126" r="5" fill="#ffe99e" class="bulb"/>
+        <circle cx="104" cy="126" r="5" fill="#9ad9bc" class="bulb"/>
+        <rect x="20" y="132" width="24" height="20" rx="3" fill="#cf534d"/>
+        <rect x="30" y="132" width="4" height="20" fill="#ffe99e"/>
+        <rect x="96" y="129" width="26" height="23" rx="3" fill="#f3cd5b"/>
+        <rect x="107" y="129" width="4" height="23" fill="#cf534d"/>
+      </svg>`;
+
+    const COOLER_SVG = `
+      <svg viewBox="0 0 120 155" width="110" height="142" aria-hidden="true">
+        <ellipse cx="60" cy="144" rx="44" ry="8" fill="#c7d5ce"/>
+        <rect x="34" y="10" width="52" height="44" rx="14" fill="#c7e4f3" stroke="#9bc4da" stroke-width="2"/>
+        <rect x="28" y="48" width="64" height="94" rx="10" fill="#f8faf9" stroke="#cfd8d4" stroke-width="2"/>
+        <rect x="40" y="76" width="40" height="22" rx="5" fill="#e2e9e6"/>
+        <circle cx="48" cy="66" r="4.5" fill="#4aa0e0"/>
+        <circle cx="72" cy="66" r="4.5" fill="#df5b43"/>
+      </svg>`;
+
+    function playWebAudioChime() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const now = ctx.currentTime;
+      const notes = [
+        [0.0, 880, 0.24], [0.34, 660, 0.24],
+        [0.95, 880, 0.24], [1.29, 660, 0.24],
+        [1.9, 932, 0.28], [2.28, 698, 0.42],
+      ];
+      notes.forEach(([start, freq, dur]) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(0.001, now + start);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + start + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.02);
+      });
+    }
+
+    function setSandboxStatus(msg) {
+      document.getElementById("sb-status").textContent = msg;
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderSandbox() {
+      const wrap = document.getElementById("sandbox");
+      wrap.classList.toggle("is-xmas", sbChristmas);
+      const hBtn = document.getElementById("sb-holiday-btn");
+      hBtn.textContent = sbChristmas ? "🎄 Christmas: ON" : "☀️ Daily Classroom";
+      hBtn.classList.toggle("xmas-on", sbChristmas);
+
+      document.getElementById("sb-mask-btn").textContent = sbMasked
+        ? "🔒 Privacy Mask: Emma C."
+        : "👁 Full Names: Emma Carter";
+      document.getElementById("sb-landmark").innerHTML = sbChristmas ? TREE_SVG : COOLER_SVG;
+      document.getElementById("sb-landmark-label").textContent = sbChristmas
+        ? "Twinkling Tree + Gifts (Slot #5)"
+        : "Daily Water Cooler (Slot #5)";
+
+      const preset = LABEL_PRESETS[sbPresetIdx];
+      document.getElementById("sb-preset-btn").textContent = preset.badge;
+      const doneCount = sbStudents.filter((s) => s.lights.every(Boolean)).length;
+      document.getElementById("sb-done-count").textContent = String(doneCount);
+      document.getElementById("sb-clock").textContent = formatClock(sbSec);
+
+      const grid = document.getElementById("sb-grid");
+      grid.innerHTML = sbStudents.map((stu) => {
+        const allDone = stu.lights.every(Boolean);
+        const label = sbMasked ? `${stu.first} ${stu.last[0]}.` : `${stu.first} ${stu.last}`;
+        return `
+          <div class="seat-card ${allDone ? "done" : ""} ${sbPulseId === stu.id ? "pulse" : ""}">
+            <span class="seat-tag">${stu.seat}</span>
+            <span class="seat-pts">${stu.pts} pts</span>
+            <div class="avatar-stage">
+              <img class="avatar-animal" src="./media/sandbox/${stu.species}-desk.png" alt="${stu.species} study companion" />
+              ${stu.scarf ? `<img class="avatar-scarf" src="./media/sandbox/scarf.png" alt="Starlight Scarf" />` : ""}
+              <img class="avatar-desk" src="./media/sandbox/desk-lv${stu.desk}.png" alt="Desk Lv${stu.desk}" />
+            </div>
+            <div class="seat-name">${allDone ? "⭐ " : ""}${label}</div>
+            <div class="lights-row">
+              ${stu.lights.map((on, li) => `
+                <button type="button" class="light-btn ${on ? "on" : ""}" data-act="light" data-id="${stu.id}" data-idx="${li}" title="Toggle ${preset.names[li]}">${preset.shorts[li]}</button>
+              `).join("")}
+            </div>
+            <div class="seat-actions">
+              <button type="button" class="mini-act" data-act="pts" data-id="${stu.id}">+10 pts</button>
+              <button type="button" class="mini-act ${stu.scarf ? "owned" : ""}" data-act="scarf" data-id="${stu.id}">${stu.scarf ? "Scarf ✓" : "Scarf 30p"}</button>
+              <button type="button" class="mini-act ${stu.desk === 2 ? "owned" : ""}" data-act="desk" data-id="${stu.id}">${stu.desk === 2 ? "Lv2 ✓" : "Lv2 50p"}</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    document.getElementById("sb-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-act]");
+      if (!btn) return;
+      const act = btn.getAttribute("data-act");
+      const id = btn.getAttribute("data-id");
+      const stu = sbStudents.find((s) => s.id === id);
+      if (!stu) return;
+
+      if (act === "light") {
+        const idx = Number(btn.getAttribute("data-idx"));
+        const pNames = LABEL_PRESETS[sbPresetIdx].names;
+        stu.lights[idx] = !stu.lights[idx];
+        const allDone = stu.lights.every(Boolean);
+        setSandboxStatus(
+          allDone
+            ? `⭐ ${stu.first} finished all 4 lights!`
+            : `${stu.first}: ${pNames[idx]} ${stu.lights[idx] ? "verified ✓" : "unchecked"}`
+        );
+      } else if (act === "pts") {
+        stu.pts += 10;
+        setSandboxStatus(`Awarded +10 pts to ${stu.first} (wallet: ${stu.pts} pts)`);
+      } else if (act === "scarf") {
+        if (stu.scarf) {
+          stu.scarf = false;
+          setSandboxStatus(`Unequipped Starlight Scarf on ${stu.first}`);
+        } else if (stu.pts >= 30) {
+          stu.pts -= 30;
+          stu.scarf = true;
+          setSandboxStatus(`${stu.first} redeemed Starlight Scarf (-30 pts)`);
+        } else {
+          setSandboxStatus(`Need 30 pts — click +10 pts for ${stu.first} first!`);
+        }
+      } else if (act === "desk") {
+        if (stu.desk === 2) {
+          stu.desk = 1;
+          setSandboxStatus(`Switched ${stu.first} back to Pine Desk Lv1`);
+        } else if (stu.pts >= 50) {
+          stu.pts -= 50;
+          stu.desk = 2;
+          setSandboxStatus(`${stu.first} upgraded to Oak Desk Lv2 (-50 pts)`);
+        } else {
+          setSandboxStatus(`Need 50 pts — click +10 pts for ${stu.first} first!`);
+        }
+      }
+      renderSandbox();
+    });
+
+    document.getElementById("sb-timer-btn").addEventListener("click", () => {
+      const btn = document.getElementById("sb-timer-btn");
+      if (sbRunning) {
+        sbRunning = false;
+        clearInterval(sbTimerHandle);
+        btn.textContent = "▶ Start Focus";
+        setSandboxStatus("Focus timer paused");
+      } else {
+        sbRunning = true;
+        btn.textContent = "⏸ Pause Focus";
+        setSandboxStatus("25:00 Focus Countdown running...");
+        sbTimerHandle = setInterval(() => {
+          sbSec = sbSec > 0 ? sbSec - 1 : 1500;
+          document.getElementById("sb-clock").textContent = formatClock(sbSec);
+        }, 1000);
+      }
+    });
+
+    document.getElementById("sb-holiday-btn").addEventListener("click", () => {
+      sbChristmas = !sbChristmas;
+      setSandboxStatus(sbChristmas ? "🎄 Christmas 6-Slot Skin enabled" : "☀️ Daily Classroom theme active");
+      renderSandbox();
+    });
+
+    document.getElementById("sb-mask-btn").addEventListener("click", () => {
+      sbMasked = !sbMasked;
+      setSandboxStatus(sbMasked ? "🔒 Wall TV masks last names (Emma C.)" : "👁 Showing full student names");
+      renderSandbox();
+    });
+
+    document.getElementById("sb-preset-btn").addEventListener("click", () => {
+      sbPresetIdx = (sbPresetIdx + 1) % LABEL_PRESETS.length;
+      const p = LABEL_PRESETS[sbPresetIdx];
+      setSandboxStatus(`Switched 4 lights to ${p.names.join(" · ")}`);
+      renderSandbox();
+    });
+
+    document.getElementById("sb-chime-btn").addEventListener("click", () => {
+      playWebAudioChime();
+      sbPulseId = "s4";
+      setSandboxStatus("🔔 3-second attention chime triggered for Noah K.!");
+      renderSandbox();
+      setTimeout(() => {
+        sbPulseId = null;
+        renderSandbox();
+      }, 3000);
+    });
+
+    document.getElementById("sb-reset-btn").addEventListener("click", () => {
+      sbStudents = JSON.parse(JSON.stringify(INITIAL_STUDENTS));
+      sbSec = 1500;
+      sbRunning = false;
+      clearInterval(sbTimerHandle);
+      document.getElementById("sb-timer-btn").textContent = "▶ Start Focus";
+      sbChristmas = true;
+      sbMasked = true;
+      setSandboxStatus("Sandbox reset — try clicking any student!");
+      renderSandbox();
+    });
+
+    renderSandbox();
+
+    // --- 2. Screenshot Explorer Tabs ---
     const TABS = {
       christmas: {
         img: "./media/screen-christmas.png",
@@ -415,7 +975,7 @@
           "Water cooler swaps to a twinkling Christmas tree with gift boxes & snow",
           "Top garlands, chalk snowman, podium hot cocoa, and teacher Santa hat",
           "Checked-in students subtly shiver with warm cocoa mugs and cold breath",
-          "One-click switch between Christmas Demo, Auto Calendar, and Daily Mode"
+          "Press H anytime to switch Christmas Demo, Auto Calendar, or Daily Mode"
         ],
         ctaText: "Run Locally in 2 Minutes",
         ctaHref: "#selfhost"
@@ -430,7 +990,7 @@
           "Fixed 5×4 seating with PixiJS 8 animated companions and Lv1–2 desks",
           "4-light homework tracker (Dictation, Recitation, Homework, Practice)",
           "Side-docked Dictation Mini-Board and festive Star Leaderboard",
-          "Built-in 3-second Web Audio attention chime for hall monitors"
+          "Built-in TV Kiosk shortcuts: F (fullscreen), Space (timer), M (mute)"
         ],
         ctaText: "Download on GitHub",
         ctaHref: "https://github.com/yingyangzhang459003-maker/orbitclass"
@@ -454,13 +1014,13 @@
         img: "./media/screen-students.png",
         badge: "PRIVACY-FIRST ARCHITECTURE",
         badgeClass: "badge-ed badge-free",
-        title: "Built for Real Tutoring Centers & Schools",
-        desc: "Designed from day one to help learning centers respect student privacy under FERPA, COPPA, and GDPR practices.",
+        title: "Built for FERPA / COPPA / GDPR Classrooms",
+        desc: "Student data stays 100% on your own SQLite database — zero third-party telemetry, zero parent upsell pop-ups.",
         list: [
           "Display Name Masking (First Name + Last Initial) enabled by default",
           "Per-student toggle to hide any seat from the wall projection",
-          "One-click CSV export with spreadsheet formula-injection protection",
-          "True cascading Hard Delete to permanently erase student records"
+          "Admin-only CSV export with spreadsheet formula-injection protection",
+          "Admin-only cascading Hard Delete to permanently erase student records"
         ],
         ctaText: "Read Security Policy",
         ctaHref: "https://github.com/yingyangzhang459003-maker/orbitclass/blob/main/SECURITY.md"
@@ -477,15 +1037,14 @@
           "Parent Portal with daily 4-light cards, quiz growth curves & AI weekly summaries",
           "Managed HTTPS hosting, multi-campus analytics, daily backups & signed DPA"
         ],
-        ctaText: "Join Cloud Early Access",
-        ctaHref: "https://github.com/yingyangzhang459003-maker/orbitclass/issues/new?template=cloud-early-access.yml"
+        ctaText: "Request Cloud Early Access",
+        ctaHref: "#waitlist"
       }
     };
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-tab");
-        const spec = TABS[key];
+        const spec = TABS[btn.getAttribute("data-tab")];
         if (!spec) return;
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
@@ -500,6 +1059,36 @@
         cta.textContent = spec.ctaText;
         cta.href = spec.ctaHref;
       });
+    });
+
+    // --- 3. Early Access Builder (Pre-filled GitHub Issue + One-Click Copy Brief) ---
+    function buildWaitlistBrief() {
+      const center = document.getElementById("wl-center").value.trim() || "My Learning Center";
+      const plan = document.getElementById("wl-plan").value;
+      const rooms = document.getElementById("wl-rooms").value;
+      const need = document.getElementById("wl-need").value;
+      return `OrbitClass Early Access Request\n- Center: ${center}\n- Plan: ${plan}\n- Classrooms: ${rooms}\n- Top Priority: ${need}`;
+    }
+
+    document.getElementById("wl-open-gh").addEventListener("click", () => {
+      const center = document.getElementById("wl-center").value.trim() || "Learning Center";
+      const plan = document.getElementById("wl-plan").value;
+      const body = buildWaitlistBrief();
+      const url =
+        "https://github.com/yingyangzhang459003-maker/orbitclass/issues/new" +
+        `?title=${encodeURIComponent(`[Early Access] ${center} (${plan})`)}` +
+        `&body=${encodeURIComponent(body)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("wl-copy-btn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildWaitlistBrief());
+        document.getElementById("wl-feedback").textContent =
+          "Copied! Paste into GitHub Discussions or send via DM — no GitHub setup required.";
+      } catch {
+        document.getElementById("wl-feedback").textContent = "Ready — click the GitHub button to submit.";
+      }
     });
 
     document.getElementById("copy-btn").addEventListener("click", async () => {

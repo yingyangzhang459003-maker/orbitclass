@@ -8,7 +8,10 @@ import {
   ChevronDown,
   Clock,
   Crown,
+  Keyboard,
   Lock,
+  Maximize2,
+  Minimize2,
   Pause,
   Play,
   RotateCcw,
@@ -97,6 +100,8 @@ export function LiveClassroomDisplay({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [muted, setMuted] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [selectedStudentId, setSelectedStudentId] = useState<string | null>(null);
   const [warnFlashId, setWarnFlashId] = useState<string | null>(null);
   const [statusBanner, setStatusBanner] = useState<string | null>(null);
@@ -139,7 +144,21 @@ export function LiveClassroomDisplay({
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
+    const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onFs);
+    return () => {
+      mq.removeEventListener("change", handler);
+      document.removeEventListener("fullscreenchange", onFs);
+    };
+  }, []);
+
+  const toggleFullscreen = useCallback(() => {
+    if (typeof document === "undefined") return;
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
   }, []);
 
   useEffect(() => {
@@ -336,6 +355,63 @@ export function LiveClassroomDisplay({
     );
     await patchState({ blackboardItems: next });
   }
+
+  // Classroom TV Kiosk keyboard shortcuts (ignored while typing inside inputs/textareas)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "Escape") {
+        setSelectedStudentId(null);
+        setBoardModalOpen(false);
+        setTimerModalOpen(false);
+        setAwayModalOpen(false);
+        setShortcutsOpen(false);
+        setHolidayMenuOpen(false);
+        setTeacherMenuOpen(false);
+        return;
+      }
+      if (e.key === "?" || (e.shiftKey && e.key === "/")) {
+        e.preventDefault();
+        setShortcutsOpen((v) => !v);
+      } else if (e.key === "f" || e.key === "F") {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (e.key === "m" || e.key === "M") {
+        e.preventDefault();
+        setMuted((v) => !v);
+      } else if (e.key === "h" || e.key === "H") {
+        e.preventDefault();
+        const order = ["christmas", "auto", "off"] as const;
+        const curIdx = order.indexOf(
+          (data.institution.holidayMode as (typeof order)[number]) || "christmas",
+        );
+        const nextMode = order[(curIdx + 1) % order.length];
+        patchState(
+          { holidayMode: nextMode },
+          nextMode === "christmas"
+            ? "Christmas sample skin enabled"
+            : nextMode === "auto"
+              ? "Auto holiday calendar enabled"
+              : "Switched to daily classroom theme",
+        );
+      } else if (e.code === "Space" && !selectedStudentId && !boardModalOpen) {
+        e.preventDefault();
+        handleToggleFocusTimer();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
 
   const modeChipLabel =
     state?.mode === "focus"
@@ -1353,9 +1429,29 @@ export function LiveClassroomDisplay({
               type="button"
               onClick={() => setMuted((v) => !v)}
               className="p-1.5 rounded-xl bg-[#F5F3EC] text-[#45544C] hover:bg-[#EAE6DA]"
-              title={muted ? "Unmute alerts" : "Mute alerts"}
+              title={muted ? "Unmute alerts (M)" : "Mute alerts (M)"}
             >
               {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+            </button>
+
+            {/* Fullscreen TV Kiosk Toggle */}
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              className="p-1.5 rounded-xl bg-[#F5F3EC] text-[#45544C] hover:bg-[#EAE6DA]"
+              title={isFullscreen ? "Exit fullscreen (F)" : "Fullscreen TV mode (F)"}
+            >
+              {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+            </button>
+
+            {/* Shortcuts Cheatsheet */}
+            <button
+              type="button"
+              onClick={() => setShortcutsOpen((v) => !v)}
+              className="p-1.5 rounded-xl bg-[#F5F3EC] text-[#45544C] hover:bg-[#EAE6DA]"
+              title="Keyboard shortcuts (?)"
+            >
+              <Keyboard className="w-4 h-4" />
             </button>
 
             {/* Teacher Operations Hover/Click Menu */}
@@ -2027,6 +2123,48 @@ export function LiveClassroomDisplay({
                   ))}
                 </div>
               )}
+            </div>
+          </div>
+        )}
+        {/* Modal 5: TV Kiosk Keyboard Shortcuts */}
+        {shortcutsOpen && (
+          <div
+            className="absolute inset-0 z-40 bg-black/35 flex items-center justify-center p-4"
+            onClick={() => setShortcutsOpen(false)}
+          >
+            <div
+              className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-[#E2DDD0] oc-fade-in"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-base font-extrabold flex items-center gap-2">
+                  <Keyboard className="w-4 h-4 text-[#2E9E6A]" />
+                  Classroom TV Shortcuts
+                </h3>
+                <button type="button" onClick={() => setShortcutsOpen(false)}>
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="space-y-2 text-xs">
+                {[
+                  ["F", "Toggle fullscreen TV Kiosk mode"],
+                  ["Space", "Start / pause Focus Countdown"],
+                  ["H", "Cycle Holiday Skin (Christmas / Auto / Daily)"],
+                  ["M", "Mute / unmute 3s chime & bells"],
+                  ["?", "Toggle this shortcuts panel"],
+                  ["Esc", "Close active modal"],
+                ].map(([k, desc]) => (
+                  <div
+                    key={k}
+                    className="flex items-center justify-between py-1.5 border-b border-[#F1EDE3] last:border-none"
+                  >
+                    <span className="text-[#495850]">{desc}</span>
+                    <kbd className="px-2 py-0.5 rounded-md bg-[#F4F2EA] border border-[#DDD7C9] font-mono font-bold text-[#22392F]">
+                      {k}
+                    </kbd>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         )}
