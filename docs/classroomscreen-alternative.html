@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Open-Source Alternative to Classroomscreen (Self-Hosted) — OrbitClass</title>
+  <meta name="description" content="Looking for a free, self-hosted alternative to Classroomscreen? Save unlimited classroom layouts locally with SQLite, run offline on your classroom TV, and avoid school web filters. Try the 60s sandbox." />
+  <link rel="canonical" href="https://yingyangzhang459003-maker.github.io/orbitclass/classroomscreen-alternative.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322392f'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23f3cd5b' font-family='sans-serif' font-weight='900' font-size='28'%3EOC%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Free Open-Source Self-Hosted Alternative to Classroomscreen — OrbitClass" />
+  <meta property="og:description" content="Save unlimited classroom layouts without a subscription. Runs offline on any laptop, mini-PC, or Raspberry Pi via Docker + SQLite." />
+  <meta property="og:url" content="https://yingyangzhang459003-maker.github.io/orbitclass/classroomscreen-alternative.html" />
+  <meta property="og:image" content="https://yingyangzhang459003-maker.github.io/orbitclass/media/og-cover.png" />
+  <style>
+    :root { --bg:#f4f2eb; --ink:#1d2a24; --muted:#55665d; --board:#22392f; --gold:#f3cd5b; --border:#e2ddd0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    header { background:#fff; border-bottom:1px solid var(--border); padding:14px 20px; }
+    .wrap { max-width:920px; margin:0 auto; padding:0 20px; }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .brand { font-weight:900; text-decoration:none; color:var(--ink); display:flex; align-items:center; gap:8px; }
+    .mark { width:32px; height:32px; border-radius:9px; background:var(--board); color:var(--gold); display:inline-flex; align-items:center; justify-content:center; font-size:13px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:11px; font-weight:700; font-size:14px; text-decoration:none; }
+    .btn-primary { background:var(--board); color:#fff; }
+    .btn-gold { background:var(--gold); color:#172921; }
+    .btn-outline { background:#fff; color:var(--ink); border:1px solid var(--border); }
+    main { padding:42px 0 60px; }
+    h1 { font-size:clamp(28px,4vw,42px); line-height:1.15; margin:0 0 14px; }
+    h2 { font-size:22px; margin:32px 0 12px; }
+    .lead { font-size:17px; color:var(--muted); margin:0 0 22px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 28px; }
+    .card { background:#fff; border:1px solid var(--border); border-radius:18px; padding:22px; margin-bottom:20px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th,td { padding:12px 14px; border-bottom:1px solid #efece2; text-align:left; }
+    th { background:#faf8f2; font-size:12px; text-transform:uppercase; color:var(--muted); }
+    pre { background:#172720; color:#eaf4ee; padding:14px 16px; border-radius:12px; overflow-x:auto; font-size:13px; }
+    img.preview { width:100%; border-radius:14px; border:1px solid var(--border); display:block; }
+    footer { background:#fff; border-top:1px solid var(--border); padding:22px 0; font-size:13px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html"><span class="mark">OC</span>OrbitClass</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="./index.html#sandbox">🎮 Try 60s Sandbox</a>
+        <a class="btn btn-gold" href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer">⭐ Star on GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Open-Source Self-Hosted Alternative to Classroomscreen</h1>
+    <p class="lead">
+      Need a daily classroom TV screen that saves your rosters and schedules locally without paying a yearly Pro subscription — and keeps working even when school district IT blocks external websites?
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="./index.html#sandbox">🎮 Launch 60-Second Live Browser Sandbox</a>
+      <a class="btn btn-outline" href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer">View AGPL-3.0 Source on GitHub</a>
+    </div>
+
+    <div class="card">
+      <img class="preview" src="./media/screen-daily.png" alt="OrbitClass calm daily classroom display alternative to Classroomscreen" />
+    </div>
+
+    <div class="card">
+      <h2>Side-by-Side Comparison: OrbitClass vs Classroomscreen</h2>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>OrbitClass Community ($0)</th><th>Classroomscreen</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Save Unlimited Screens &amp; Rosters</strong></td><td>✅ Unlimited forever (local SQLite)</td><td>❌ Requires Pro (<a href="https://www.classroomscreen.com/pricing" target="_blank" rel="noreferrer">$36/yr</a>)</td></tr>
+          <tr><td><strong>Works Offline / Immune to School Web Filters</strong></td><td>✅ 100% self-hosted on classroom LAN</td><td>❌ Requires cloud internet access</td></tr>
+          <tr><td><strong>Teacher Tablet ⇄ Wall TV Live Sync</strong></td><td>✅ Built-in SSE (<code>/api/v1/stream</code>)</td><td>⚠️ Single-browser tab model</td></tr>
+          <tr><td><strong>4-Light Homework Checkoff + Focus Timer</strong></td><td>✅ Built-in per-seat lights &amp; 3s chime</td><td>⚠️ Manual timers/widgets only</td></tr>
+          <tr><td><strong>Privacy Name Masking + Hard Delete</strong></td><td>✅ Defaults to <code>Emma C.</code> + Admin erase</td><td>❌ Manual setup</td></tr>
+          <tr><td><strong>Source License</strong></td><td>GNU AGPL-3.0 (self-host free forever)</td><td>Proprietary SaaS</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Run Locally on Any Classroom PC or Raspberry Pi</h2>
+      <p>OrbitClass ships as a single Docker container with embedded SQLite (WAL mode) — zero PostgreSQL or Redis setup:</p>
+      <pre>git clone https://github.com/yingyangzhang459003-maker/orbitclass.git
+cd orbitclass
+docker compose up -d</pre>
+      <p>Open <code>http://localhost:3000</code> on your classroom TV and press <code>F</code> for fullscreen Kiosk mode, <code>Space</code> for the focus timer, and <code>H</code> to toggle seasonal themes.</p>
+    </div>
+
+    <p style="font-size:14px;color:var(--muted);">
+      More guides: <a href="./classdojo-alternative.html">ClassDojo Privacy Alternative</a> ·
+      <a href="./classroom-tv-timer.html">16:9 Classroom TV Focus Timer</a> ·
+      <a href="./raspberry-pi-classroom-display.html">Raspberry Pi Classroom Display Setup</a> ·
+      <a href="./index.html">Back to Live Sandbox</a>
+    </p>
+  </main>
+
+  <footer>
+    <div class="wrap">OrbitClass Community Edition (GNU AGPL-3.0) · <a href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer">GitHub Repository</a></div>
+  </footer>
+</body>
+</html>
