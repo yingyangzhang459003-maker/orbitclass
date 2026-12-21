@@ -9,8 +9,8 @@
 Turn any classroom TV or projector into a calm, animated 16:9 study-hall operating system — with a PixiJS 8 seating chart, 4-light homework checkoffs, focus timers, point wallets, privacy-masked display names, and a 6-slot holiday skin engine.
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-22392F.svg)](./LICENSE)
-[![Release v1.1.0](https://img.shields.io/badge/Release-v1.1.0-2E9E6A.svg)](https://github.com/yingyangzhang459003-maker/orbitclass/releases)
-[![Docker Ready](https://img.shields.io/badge/Docker-amd64%20%7C%20arm64-2496ED.svg)](./Dockerfile)
+[![Release v1.2.0](https://img.shields.io/badge/Release-v1.2.0-2E9E6A.svg)](https://github.com/yingyangzhang459003-maker/orbitclass/releases)
+[![Docker Compose](https://img.shields.io/badge/Docker_Compose-Single_Container-2496ED.svg)](./docker-compose.yml)
 [![Play Live Sandbox](https://img.shields.io/badge/▶_Play_60s_Interactive_Sandbox-No_Install-F3CD5B.svg?labelColor=22392F)](https://yingyangzhang459003-maker.github.io/orbitclass/#sandbox)
 
 <br />
@@ -21,7 +21,9 @@ Turn any classroom TV or projector into a calm, animated 16:9 study-hall operati
 
 <br />
 
-**[🎮 Play 60-Second Interactive Sandbox (Zero Install)](https://yingyangzhang459003-maker.github.io/orbitclass/#sandbox)** · [Quick Start (2 min)](#quick-start-with-docker-2-minutes) · [Compare Alternatives](#how-orbitclass-compares) · [Self-Hosting &amp; Kiosk Guide](./SELF_HOSTING.md) · [Discussions](https://github.com/yingyangzhang459003-maker/orbitclass/discussions)
+**[🎮 Play 60-Second Interactive Sandbox (Zero Install)](https://yingyangzhang459003-maker.github.io/orbitclass/#sandbox)** · [Quick Start (Docker)](#quick-start-with-docker) · [Compare Alternatives](#how-orbitclass-compares) · [Self-Hosting &amp; Kiosk Guide](./SELF_HOSTING.md) · [Changelog](./CHANGELOG.md) · [Discussions](https://github.com/yingyangzhang459003-maker/orbitclass/discussions)
+
+*⭐ If OrbitClass helps your classroom or tutoring center, starring the repo helps other teachers and self-hosters discover it.*
 
 </div>
 
@@ -32,7 +34,7 @@ Turn any classroom TV or projector into a calm, animated 16:9 study-hall operati
 Talk to teachers or after-school tutoring directors and you hear the same three frustrations over and over:
 
 1. **Web whiteboard tools** (like Classroomscreen) lock saving your daily layouts behind a subscription — or get blocked outright by school district IT filters.
-2. **Gamified behavior apps** (like ClassDojo) push aggressive parent upsell pop-ups and collect extensive student behavioral telemetry, leading many schools and districts to restrict or ban them over COPPA/FERPA/GDPR concerns.
+2. **Gamified behavior apps** (like ClassDojo) push parent Plus upsell prompts and require cloud-hosted student accounts — a recurring friction point for privacy-conscious schools and independent tutoring centers.
 3. **Tutoring business suites** (like TutorBird or Teachworks) are built for invoicing and calendars at the front desk — inside the actual study room, teachers still shout reminders and track homework on paper.
 
 **OrbitClass runs 100% locally on your own hardware** (laptop, Mac mini, Raspberry Pi, or $99 mini-PC) on the classroom TV while teachers check off tasks from any tablet on your LAN:
@@ -52,17 +54,19 @@ Talk to teachers or after-school tutoring directors and you hear the same three 
 | Dimension | **OrbitClass Community** | **Classroomscreen** | **ClassDojo** | **TutorBird / Teachworks** |
 | :--- | :---: | :---: | :---: | :---: |
 | **Core Focus** | Live classroom TV OS + study workflow | Browser whiteboard widgets | Behavior points + parent feed | Front-desk billing & scheduling |
-| **Save Unlimited Layouts & Rosters** | ✅ Free forever (local SQLite) | ❌ Paid Pro ($36/yr) | ✅ Cloud account | ✅ Paid subscription |
+| **Save Unlimited Layouts & Rosters** | ✅ Free forever (local SQLite) | ❌ Paid Pro ([~$36/yr](https://www.classroomscreen.com/pricing)) | ✅ Cloud account | ✅ Paid subscription |
 | **Runs Offline / Immune to IT Web Filters** | ✅ 100% self-hosted on LAN | ❌ Cloud website | ❌ Cloud app | ❌ Cloud SaaS |
-| **Zero Student Tracking / Zero Parent Upsell** | ✅ Local DB, zero telemetry | ⚠️ Cloud hosted | ❌ Aggressive Plus prompts | ✅ No ads, paid SaaS |
+| **Zero Student Tracking / Zero Parent Upsell** | ✅ Local DB, zero telemetry | ⚠️ Cloud hosted | ❌ Frequent Plus prompts | ✅ No ads, paid SaaS |
 | **TV Display Name Masking + Hard Delete** | ✅ Built-in default (`Emma C.`) | ❌ Manual | ❌ Cloud profile | N/A (not a classroom TV) |
-| **Cost** | **$0 forever (AGPL-3.0)** | $0 limited / $36/yr Pro | Free + Plus upsells | $17–$188+/mo (+ per-lesson fees) |
+| **Cost** | **$0 forever (AGPL-3.0)** | Free limited / [$36/yr Pro](https://www.classroomscreen.com/pricing) | Free + Plus upsells | Paid SaaS (per-tutor / volume tiers) |
 
-*Pricing verified from public vendor pages as of December 2026. OrbitClass pairs cleanly alongside billing tools like TutorBird or Teachworks — they handle invoices at the front desk, OrbitClass runs the room.*
+*Classroomscreen Pro pricing verified from [classroomscreen.com/pricing](https://www.classroomscreen.com/pricing) (Dec 2026). OrbitClass pairs cleanly alongside front-desk billing tools like TutorBird or Teachworks — they handle invoices and scheduling, OrbitClass runs the study room.*
 
 ---
 
-## Quick Start with Docker (2 Minutes)
+## Quick Start with Docker
+
+Single container with embedded SQLite (`WAL` mode) — **no external PostgreSQL/Redis server required**:
 
 ```bash
 git clone https://github.com/yingyangzhang459003-maker/orbitclass.git
@@ -152,4 +156,11 @@ Our Open-Core rule is simple: **everything you need inside the classroom is free
 
 - **Source Code:** Licensed under **GNU AGPL-3.0-only** — see [`LICENSE`](./LICENSE).
 - **Starter Artwork (`public/assets/classroom/`):** Governed by [`ASSETS_LICENSE.md`](./ASSETS_LICENSE.md) (usable inside your OrbitClass instance; standalone extraction/resale prohibited).
-- **Trademarks & Contributions:** Governed by [`TRADEMARK.md`](./TRADEMARK.md), [`CLA.md`](./CLA.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), and [`SECURITY.md`](./SECURITY.md).
+- **Trademarks & Contributions:** Governed by [`TRADEMARK.md`](./TRADEMARK.md), [`CLA.md`](./CLA.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), [`CHANGELOG.md`](./CHANGELOG.md), and [`SECURITY.md`](./SECURITY.md).
+
+---
+
+## Community & Acknowledgements
+
+- Looking to contribute? Browse our [`good first issue`](https://github.com/yingyangzhang459003-maker/orbitclass/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) tasks or share your classroom setup in [GitHub Discussions](https://github.com/yingyangzhang459003-maker/orbitclass/discussions).
+- Thanks to the self-hosting and open-source developer community — including [LINUX DO](https://linux.do/) — for early feedback and testing.

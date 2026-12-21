@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OrbitClass — Self-Hosted Live Classroom OS for Tutoring Centers &amp; Study Halls</title>
+  <title>OrbitClass — Open-Source Self-Hosted Alternative to Classroomscreen &amp; ClassDojo</title>
   <meta
     name="description"
-    content="Open-source 16:9 classroom TV OS with PixiJS 8 animated seating, 4-light homework checkoffs, focus timers, privacy-masked display names, and a 6-slot Christmas skin. Try the 60-second live browser sandbox."
+    content="Open-source self-hosted 16:9 classroom TV OS — privacy-first alternative to Classroomscreen &amp; ClassDojo with PixiJS 8 animated seating, 4-light homework checkoffs, focus timers, and a 60-second live browser sandbox."
   />
   <link rel="canonical" href="https://yingyangzhang459003-maker.github.io/orbitclass/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322392f'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23f3cd5b' font-family='sans-serif' font-weight='900' font-size='28'%3EOC%3C/text%3E%3C/svg%3E" />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
@@ -42,7 +43,7 @@
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Linux, macOS, Windows, Docker",
       "license": "https://www.gnu.org/licenses/agpl-3.0.en.html",
-      "softwareVersion": "1.1.0",
+      "softwareVersion": "1.2.0",
       "url": "https://yingyangzhang459003-maker.github.io/orbitclass/",
       "downloadUrl": "https://github.com/yingyangzhang459003-maker/orbitclass",
       "screenshot": "https://yingyangzhang459003-maker.github.io/orbitclass/media/og-cover.png",
@@ -354,6 +355,48 @@
       border-radius: 8px; padding: 7px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
+    .sb-footer-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 18px; background: #22392f; color: #e8f1ec; font-size: 12.5px; font-weight: 600;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .sb-footer-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .sb-cta-star {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px;
+      background: var(--gold); color: var(--board-deep); font-size: 12px; font-weight: 800;
+      text-decoration: none; border: none; cursor: pointer;
+    }
+    .sb-cta-star:hover { background: #f8de88; }
+    .sb-cta-deploy {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 12px; font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.24); cursor: pointer;
+    }
+    .sb-cta-deploy:hover { background: rgba(255, 255, 255, 0.22); }
+
+    dialog.deploy-modal {
+      border: 1px solid var(--border); border-radius: 20px; padding: 0; max-width: 620px; width: calc(100% - 28px);
+      box-shadow: 0 28px 70px rgba(16, 30, 24, 0.35); background: #fff; color: var(--ink);
+    }
+    dialog.deploy-modal::backdrop { background: rgba(18, 32, 26, 0.56); backdrop-filter: blur(4px); }
+    .dm-head {
+      display: flex; align-items: center; justify-content: space-between; padding: 16px 20px;
+      background: var(--board); color: #fff;
+    }
+    .dm-head h3 { margin: 0; font-size: 17px; }
+    .dm-close {
+      background: rgba(255, 255, 255, 0.14); color: #fff; border: none; border-radius: 8px;
+      width: 30px; height: 30px; font-size: 16px; cursor: pointer; font-weight: 800;
+    }
+    .dm-body { padding: 18px 20px 20px; font-size: 13.5px; }
+    .dm-body p { margin: 0 0 12px; color: var(--muted); }
+    .dm-pre {
+      background: #172720; color: #eaf4ee; border-radius: 12px; padding: 14px; font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto;
+      margin: 0 0 12px; line-height: 1.55;
+    }
+    .dm-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
     footer { border-top: 1px solid var(--border); background: #fff; padding: 26px 0; font-size: 13px; color: var(--muted); }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
@@ -456,6 +499,14 @@
               <div class="sb-landmark-label" id="sb-landmark-label">Twinkling Christmas Tree &amp; Gifts</div>
             </div>
             <div class="sb-grid" id="sb-grid"></div>
+          </div>
+
+          <div class="sb-footer-bar">
+            <span>✨ Running purely in your browser (zero backend). Like it? Self-host free with SQLite + Docker.</span>
+            <div class="sb-footer-actions">
+              <button type="button" class="sb-cta-deploy" id="sb-open-deploy">🐳 Deploy Your Own (Docker)</button>
+              <a class="sb-cta-star" href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer">⭐ Star on GitHub</a>
+            </div>
           </div>
         </div>
       </div>
@@ -569,9 +620,9 @@
               <tr>
                 <td><strong>Pricing</strong></td>
                 <td><strong>$0 forever (AGPL-3.0)</strong></td>
-                <td>$0 limited / $36/yr Pro</td>
+                <td>$0 limited / <a href="https://www.classroomscreen.com/pricing" target="_blank" rel="noreferrer" style="text-decoration:underline;">$36/yr Pro</a></td>
                 <td>Free + Plus upsells</td>
-                <td>$17–$188+/mo (+ per-lesson)</td>
+                <td>Paid SaaS (per-tutor / volume tiers)</td>
               </tr>
             </tbody>
           </table>
@@ -700,10 +751,30 @@
     </section>
   </main>
 
+  <dialog id="deploy-modal" class="deploy-modal" aria-labelledby="dm-title">
+    <div class="dm-head">
+      <h3 id="dm-title">🐳 Self-Host OrbitClass in 1 Command</h3>
+      <button type="button" class="dm-close" id="dm-close" aria-label="Close">×</button>
+    </div>
+    <div class="dm-body">
+      <p>Single container with embedded SQLite (WAL mode) — no external database needed. Runs on any laptop, Mac mini, Raspberry Pi, or $99 mini-PC.</p>
+      <pre class="dm-pre" id="dm-cmd">git clone https://github.com/yingyangzhang459003-maker/orbitclass.git
+cd orbitclass
+docker compose up -d</pre>
+      <p>Then open <strong>http://localhost:3000</strong>. Demo logins: <code>admin@demo.orbitclass.local</code> / <code>orbitclass-admin-2026</code>.</p>
+      <div class="dm-actions">
+        <button type="button" class="btn btn-primary" id="dm-copy" style="padding:8px 14px;font-size:13px;">Copy Commands</button>
+        <a class="btn btn-gold" href="https://github.com/yingyangzhang459003-maker/orbitclass" target="_blank" rel="noreferrer" style="padding:8px 14px;font-size:13px;">⭐ Star on GitHub</a>
+        <a class="btn btn-outline" href="https://github.com/yingyangzhang459003-maker/orbitclass/blob/main/SELF_HOSTING.md" target="_blank" rel="noreferrer" style="padding:8px 14px;font-size:13px;">Self-Hosting Guide</a>
+        <a class="btn btn-outline" href="https://github.com/yingyangzhang459003-maker/orbitclass/issues/new" target="_blank" rel="noreferrer" style="padding:8px 14px;font-size:13px;">Need Help? Open Issue</a>
+      </div>
+    </div>
+  </dialog>
+
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong>OrbitClass v1.1.0</strong> · Open-Source After-School Classroom OS · Code licensed under
+        <strong>OrbitClass v1.2.0</strong> · Open-Source After-School Classroom OS · Code licensed under
         <a href="https://github.com/yingyangzhang459003-maker/orbitclass/blob/main/LICENSE" target="_blank" rel="noreferrer">AGPL-3.0</a>
       </div>
       <div style="display:flex;gap:16px;flex-wrap:wrap;">
@@ -1098,6 +1169,26 @@
         const btn = document.getElementById("copy-btn");
         btn.textContent = "Copied!";
         setTimeout(() => (btn.textContent = "Copy"), 1800);
+      } catch {}
+    });
+
+    // --- 4. One-Click Deploy Modal inside 60s Sandbox ---
+    const deployModal = document.getElementById("deploy-modal");
+    document.getElementById("sb-open-deploy").addEventListener("click", () => {
+      if (typeof deployModal.showModal === "function") deployModal.showModal();
+      else location.hash = "#selfhost";
+    });
+    document.getElementById("dm-close").addEventListener("click", () => deployModal.close());
+    deployModal.addEventListener("click", (e) => {
+      if (e.target === deployModal) deployModal.close();
+    });
+    document.getElementById("dm-copy").addEventListener("click", async () => {
+      const cmd = document.getElementById("dm-cmd").textContent;
+      try {
+        await navigator.clipboard.writeText(cmd);
+        const btn = document.getElementById("dm-copy");
+        btn.textContent = "Copied! ✓";
+        setTimeout(() => (btn.textContent = "Copy Commands"), 1800);
       } catch {}
     });
   </script>
